@@ -1,7 +1,7 @@
 # RAZBerry Browser - Panduan Lengkap
 
-**Versi**: 0.8.1  
-**Tanggal Update**: 2026-11-24  
+**Versi**: 0.9.0  
+**Tanggal Update**: 2026-11-30  
 **Author**: RAZ Creative Studio
 
 ---

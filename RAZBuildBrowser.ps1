@@ -4,11 +4,12 @@
  Proyek        : RAZBerry Browser
  File          : RAZBuildBrowser.ps1
  Dibuat Pada   : 2026-11-24
+ Diperbarui    : 2026-11-30 (Integrasi fitur RAZBerry SingleFile ke pipeline build)
  Author        : RAZ Creative Studio
  Deskripsi     : Skrip otomatisasi build & packaging distribusi standalone/portable
                  RAZBerry Browser. Mengintegrasikan binary engine Firefox/Zen
-                 dengan seluruh aset identitas, logo, konfigurasi, dan tema
-                 Raspberry Red (#C72C48) milik RAZBerry.
+                 dengan seluruh aset identitas, logo, konfigurasi, tema
+                 Raspberry Red (#C72C48), dan fitur RAZBerry SingleFile.
  ==============================================================================
 #>
 
@@ -267,8 +268,20 @@ if (Test-Path $prefSrc) {
 }
 
 # 12. Menjalankan Perbaikan Visual & Sistem RAZFixVisualIssues
-Write-Host "[11/11] Menjalankan RAZFixVisualIssues (Cache flush, FTL fallback, Policies)..." -ForegroundColor Yellow
+Write-Host "[11/12] Menjalankan RAZFixVisualIssues (Cache flush, FTL fallback, Policies)..." -ForegroundColor Yellow
 python "$PSScriptRoot\RAZFixVisualIssues.py"
+
+# 13. Mengintegrasikan Fitur RAZBerry SingleFile ke omni.ja
+Write-Host "[12/13] Menjalankan RAZAddSingleFile (Injeksi SingleFile engine & UI)..." -ForegroundColor Yellow
+if (Test-Path "$PSScriptRoot\RAZAddSingleFile.py") {
+    python "$PSScriptRoot\RAZAddSingleFile.py"
+}
+
+# 14. Memasang Ekstensi Bawaan RAZ Download Manager
+Write-Host "[13/13] Menjalankan RAZInstallDownloadManager (Bundling XPI & policies)..." -ForegroundColor Yellow
+if (Test-Path "$PSScriptRoot\RAZInstallDownloadManager.py") {
+    python "$PSScriptRoot\RAZInstallDownloadManager.py"
+}
 
 Write-Host "============================================================" -ForegroundColor Magenta
 Write-Host "  ✅ BUILD RAZBERRY BROWSER SUKSES DIPRODUKSI!" -ForegroundColor Green

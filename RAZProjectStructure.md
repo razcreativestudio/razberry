@@ -1,7 +1,7 @@
 # RAZBerry Browser Project Structure
 
-**Versi Dokumen**: 1.1.0  
-**Tanggal Update**: 2026-11-25  
+**Versi Dokumen**: 1.2.0  
+**Tanggal Update**: 2026-11-30  
 **Author**: RAZ Creative Studio  
 
 Dokumen ini menjelaskan struktur direktori, organisasi berkas, dan fungsi setiap komponen dalam proyek **RAZBerry Browser**.
@@ -47,6 +47,7 @@ RAZBerry/
 │   │   │   │   ├── content/               # Aset halaman About & Wordmark SVG
 │   │   │   │   └── ...                    # Ikon PNG berbagai ukuran & file ICO
 │   │   │   └── twilight/                  # Aset branding kanal preview/twilight
+│   │   ├── extensions/                    # Ekstensi bawaan (.xpi) termasuk RAZ Download Manager
 │   │   ├── common/
 │   │   │   └── mozconfig                  # Konfigurasi build engine Mozilla
 │   │   └── windows/                       # Konfigurasi platform Windows
@@ -54,6 +55,7 @@ RAZBerry/
 │   │   ├── browser/                       # Komponen browser UI
 │   │   └── zen/                           # Gaya tema, tokens, dan script Zen
 │   │       ├── common/styles/             # Berkas CSS termasuk zen-theme.css
+│   │       ├── singlefile/                # Fitur RAZBerry SingleFile (Parent/Child Actor & UI)
 │   │       └── welcome/ZenWelcome.mjs     # Space folder default ("razberrys")
 │   ├── prefs/                             # Berkas preferensi default (YAML)
 │   │   ├── zen/theme.yaml                 # Preferensi tema default (#C72C48)
@@ -84,6 +86,8 @@ RAZBerry/
 ├── RAZFixVisualIssues.py                  # Skrip pembersihan cache, enterprise policies, & FTL fallback
 ├── RAZRebrandAllZenText.py                # Skrip lokalisasi teks Zen Mods -> RAZBerry Mods & URL Bar
 ├── RAZApplyPinkTheme.py                   # Skrip penerapan tema solid raspberry pink (WCAG AA/AAA)
+├── RAZAddSingleFile.py                    # Skrip injeksi fitur RAZBerry SingleFile ke omni.ja
+├── RAZInstallDownloadManager.py           # Skrip bundling ekstensi RAZ Download Manager (.xpi) & policies
 ├── RAZRebrandWebsite.py                   # Skrip otomatisasi rebranding website Astro
 ├── RAZBuildBrowser.ps1                    # Skrip otomatisasi build & packaging distribusi
 ├── RAZGenerateIcons.ps1                   # Skrip otomatisasi generate semua varian ikon

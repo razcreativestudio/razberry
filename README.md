@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versi-1.1.0-D81B60.svg" alt="Versi" />
+  <img src="https://img.shields.io/badge/Versi-1.2.0-D81B60.svg" alt="Versi" />
   <img src="https://img.shields.io/badge/Engine-Firefox%20%2F%20Gecko-BA1257.svg" alt="Engine" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-FF4081.svg" alt="Platform" />
   <img src="https://img.shields.io/badge/Website-razberry.it--raz.com-D81B60.svg" alt="Website" />
@@ -42,6 +42,10 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
    Semua telemetri dan pelacakan bawaan dimatikan. Riwayat, cookies, dan pengaturan tersimpan lokal di perangkatmu.
 7. **Proteksi Anti Auto-Update Paksa**  
    Kustomisasi tema dan pengaturanmu aman karena mekanisme penimpaan otomatis sudah dinonaktifkan.
+8. **RAZBerry SingleFile (Simpan Halaman Offline 1 File HTML)**  
+   Simpan halaman web utuh beserta CSS, gambar, web font, dan nested iframe ke dalam **1 file `.html` mandiri** yang bisa dibuka kapan saja tanpa koneksi internet. Dilengkapi mode anotasi (highlight teks, hapus elemen pengganggu, catatan tempel) dan mode simpan teks terpilih saja.
+9. **RAZ Download Manager Extension (Terpasang Otomatis)**  
+   Ekstensi resmi `integration@razdownloadmanager.com` (`v1.0.1`) sudah langsung terpasang di RAZBerry. **Sangat direkomendasikan** untuk menginstal aplikasi desktop **[RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest)** (`RAZDownloadManager-1.0.1-setup.exe`) agar fitur akselerasi unduhan multi-koneksi, penangkap video/stream, dan *native messaging* berjalan maksimal!
 
 ---
 
@@ -123,6 +127,7 @@ Kamu bisa memakai kombinasi tombol berikut di Windows (untuk macOS, ganti `Ctrl`
 | Buka window baru tanpa sync | `Ctrl + Shift + N` |
 | Buka Little Window | `Ctrl + Alt + N` |
 | Buka jendela Private Mode | `Ctrl + Shift + P` |
+| Buka RAZBerry SingleFile (Simpan Halaman HTML Mandiri) | `Ctrl + Shift + Y` |
 
 > **Tips:** Semua shortcut dapat diubah atau ditambah sesuai kebutuhan lewat **Settings → Keyboard Shortcuts** di dalam RAZBerry Browser.
 

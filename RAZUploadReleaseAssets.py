@@ -4,7 +4,7 @@
 # Uninstall RAZBerry.exe) ke GitHub Releases (razcreativestudio/razberry).
 # Menggunakan kredensial Git lokal tanpa menyimpan token di dalam kode.
 # Author: RAZ Creative Studio
-# Timestamp: 2026-11-25
+# Timestamp: 2026-11-30
 # ==============================================================================
 
 import hashlib
@@ -12,12 +12,13 @@ import json
 import os
 import subprocess
 import urllib.error
+import urllib.parse
 import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = "razcreativestudio/razberry"
-TAG_NAME = "v1.19.8b-raz2"
-RELEASE_NAME = "RAZBerry Browser 1.19.8b-raz2 (Windows Installer)"
+TAG_NAME = "v1.19.8b-raz3"
+RELEASE_NAME = "RAZBerry Browser 1.19.8b-raz3 (Windows Installer)"
 
 
 def get_github_token():
@@ -70,9 +71,11 @@ def ensure_release(token):
         "prerelease": False,
         "draft": False,
         "body": (
-            "## RAZBerry Browser `1.19.8b-raz2`\n"
+            "## RAZBerry Browser `1.19.8b-raz3`\n"
             "**Designed by RAZ Creative Studio** — [razberry.it-raz.com](https://razberry.it-raz.com/)\n\n"
-            "### ✨ Fitur Rilis Ini\n"
+            "### ✨ Fitur Baru di Rilis Ini\n"
+            "- **RAZBerry SingleFile (`Ctrl+Shift+Y`)**: Simpan halaman web utuh beserta CSS, gambar, web font, dan nested iframe ke dalam **1 file `.html` mandiri** (lengkap dengan mode Anotasi Interaktif & Selection Only).\n"
+            "- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis di toolbar RAZBerry. Sangat direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) (`RAZDownloadManager-1.0.1-setup.exe`) untuk akselerasi unduhan penuh.\n"
             "- Standalone Windows Installer (`razberry.installer.exe` / `RAZBerrySetup.exe`) bergaya floating banner Chrome dengan tema Black-Pink Raspberry.\n"
             "- Start Menu Folder `RAZBerry` berisi `RAZBerry`, `RAZBerry Private Mode`, dan `Remove RAZBerry`.\n"
             "- Terintegrasi dengan **Windows Settings > Apps > Installed apps** (`Uninstall RAZBerry.exe`).\n"

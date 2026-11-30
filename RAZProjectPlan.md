@@ -1,6 +1,6 @@
 # RAZBerry Browser Project Plan
-**Versi**: 0.9.2  
-**Tanggal Update**: 2026-11-24  
+**Versi**: 1.0.0  
+**Tanggal Update**: 2026-11-30  
 **Author**: RAZ Creative Studio
 
 ---
@@ -121,3 +121,10 @@ RAZBerry/
 - [ ] Pengujian visual interface browser secara menyeluruh oleh pengguna
 - [ ] Pengujian build produksi website `razberry-www` (`pnpm build`)
 - [ ] Pembuatan script installer NSIS / InnoSetup untuk distribusi installer Windows
+
+### Phase 6: RAZBerry SingleFile Built-in Archiver (Selesai ✅)
+- [x] Implementasi engine serialisasi HTML mandiri (`RAZSingleFileChild.sys.mjs`) dengan Base64 inline CSS, font, gambar, canvas, & nested iframe
+- [x] Implementasi privileged parent fetcher bebas CORS & file saver (`RAZSingleFileParent.sys.mjs`)
+- [x] Pembuatan Custom Modal UI bertema Black-Pink Raspberry, tombol URL bar, context menu, dan shortcut `Ctrl+Shift+Y` (`RAZSingleFile.mjs` & `RAZSingleFile.css`)
+- [x] Penambahan mode Anotasi Interaktif (Highlight, Hapus Elemen, Catatan Tempel) sebelum menyimpan halaman
+- [x] Integrasi otomatis ke `browser/omni.ja` & pipeline `RAZBuildBrowser.ps1` via `RAZAddSingleFile.py`

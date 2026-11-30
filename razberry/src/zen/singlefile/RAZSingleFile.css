@@ -1,0 +1,266 @@
+/**
+ * ==============================================================================
+ * Metadata & Header File
+ * Proyek        : RAZBerry Browser
+ * File          : RAZSingleFile.css
+ * Dibuat Pada   : 2026-11-30
+ * Author        : RAZ Creative Studio
+ * Deskripsi     : Styling UI untuk fitur RAZBerry SingleFile (Page Action Icon
+ *                 dan Custom Modal bertema solid Black-Pink Raspberry).
+ * ==============================================================================
+ */
+
+#raz-singlefile-page-action {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF4081' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M12 18v-6'/%3E%3Cpath d='m9 15 3 3 3-3'/%3E%3C/svg%3E");
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+#raz-singlefile-page-action:hover {
+  transform: scale(1.08);
+}
+
+#raz-singlefile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(10, 2, 4, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#raz-singlefile-modal-overlay[hidden] {
+  display: none !important;
+}
+
+.raz-sf-modal {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  background: #120305;
+  color: #ffffff;
+  border: 1px solid #C72C48;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.raz-sf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #1A0508;
+  border-bottom: 1px solid #3D0E1A;
+}
+
+.raz-sf-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.raz-sf-badge {
+  background: #C72C48;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+
+.raz-sf-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.raz-sf-close {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #ffb3c6;
+  font-size: 18px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.raz-sf-close:hover {
+  background: #26080F;
+  border-color: #C72C48;
+  color: #ffffff;
+}
+
+.raz-sf-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.raz-sf-page-info {
+  background: #1A0508;
+  border: 1px solid #3D0E1A;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.raz-sf-page-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.raz-sf-page-url {
+  font-size: 11px;
+  color: #e89bb0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.raz-sf-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.raz-sf-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1A0508;
+  border: 1px solid #330B15;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.raz-sf-option:hover {
+  border-color: #C72C48;
+}
+
+.raz-sf-option input[type="checkbox"] {
+  accent-color: #FF4081;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.raz-sf-progress-box {
+  background: #1A0508;
+  border: 1px solid #C72C48;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.raz-sf-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #26080F;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.raz-sf-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C72C48, #FF4081);
+  transition: width 0.2s ease;
+}
+
+.raz-sf-progress-text {
+  font-size: 12px;
+  color: #ffd6e2;
+}
+
+.raz-sf-result-box {
+  background: #1A0508;
+  border: 1px solid #FF4081;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.raz-sf-result-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FF4081;
+}
+
+.raz-sf-result-meta {
+  font-size: 12px;
+  color: #f5d0db;
+  word-break: break-all;
+}
+
+.raz-sf-error-box {
+  background: #2b070f;
+  border: 1px solid #ff5277;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #ffb8c6;
+}
+
+.raz-sf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #1A0508;
+  border-top: 1px solid #3D0E1A;
+}
+
+.raz-sf-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.raz-sf-btn {
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #591425;
+  background: #26080F;
+  color: #ffffff;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.raz-sf-btn:hover {
+  border-color: #FF4081;
+  background: #3b0d18;
+}
+
+.raz-sf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.raz-sf-btn-primary {
+  background: #C72C48;
+  border-color: #FF4081;
+}
+
+.raz-sf-btn-primary:hover {
+  background: #D81B60;
+}
