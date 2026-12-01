@@ -76,7 +76,7 @@ def ensure_release(token):
             "### ✨ Fitur Baru di Rilis Ini\n"
             "- **GitHub Update Server (`RAZUpdateManager`)**: Deteksi otomatis pembaruan RAZBerry langsung dari GitHub (`updates/windows-x64.json` & Releases API), cek manual lewat **Help → Cek Update RAZBerry...**, lengkap dengan progress download, verifikasi SHA-256, dan peluncuran installer 1-klik.\n"
             "- **RAZBerry SingleFile (`Ctrl+Shift+Y` & Submenu Klik Kanan `SingleFile >`)**: `Save page with SingleFile` (.html), `Save page & assets as ZIP (.zip)`, `Annotate and save`, `Save selection`, `Save selected/unpinned/all tabs`, `Auto-save >`, `Batch save URLs...`, & `View pending saves...`.\n"
-            "- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis. Direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) (`RAZDownloadManager-1.0.1-setup.exe`).\n"
+            "- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis. Direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) ([`RAZDownloadManager-1.0.1-setup.exe`](https://github.com/razcreativestudio/razdownloadmanager/releases/download/v1.0.1/RAZDownloadManager-1.0.1-setup.exe)) sebagai **Download Manager Bawaan**.\n"
             "- Installer tunggal `RAZBerrySetup.exe` (sudah termasuk `Uninstall RAZBerry.exe` otomatis saat instalasi).\n"
         ),
     }).encode("utf-8")

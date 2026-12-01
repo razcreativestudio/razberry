@@ -44,8 +44,8 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
    Kustomisasi tema dan pengaturanmu aman karena mekanisme penimpaan otomatis sudah dinonaktifkan.
 8. **RAZBerry SingleFile (Simpan Halaman Offline 1 File HTML)**  
    Simpan halaman web utuh beserta CSS, gambar, web font, dan nested iframe ke dalam **1 file `.html` mandiri** yang bisa dibuka kapan saja tanpa koneksi internet. Dilengkapi mode anotasi (highlight teks, hapus elemen pengganggu, catatan tempel) dan mode simpan teks terpilih saja.
-9. **RAZ Download Manager Extension (Terpasang Otomatis)**  
-   Ekstensi resmi `integration@razdownloadmanager.com` (`v1.0.1`) sudah langsung terpasang di RAZBerry. **Sangat direkomendasikan** untuk menginstal aplikasi desktop **[RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest)** (`RAZDownloadManager-1.0.1-setup.exe`) agar fitur akselerasi unduhan multi-koneksi, penangkap video/stream, dan *native messaging* berjalan maksimal!
+9. **RAZ Download Manager Extension (Download Manager Bawaan)**  
+   Ekstensi resmi `integration@razdownloadmanager.com` (`v1.0.1`) sudah langsung terpasang di RAZBerry. **Sangat direkomendasikan** untuk menginstal aplikasi desktop **[RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest)** ([`RAZDownloadManager-1.0.1-setup.exe`](https://github.com/razcreativestudio/razdownloadmanager/releases/download/v1.0.1/RAZDownloadManager-1.0.1-setup.exe)) sebagai **Download Manager Bawaan** agar akselerasi unduhan multi-koneksi, penangkap video/stream, dan *native messaging* berjalan maksimal!
 10. **RAZBerry GitHub Update Server (`RAZUpdateManager`)**  
     Deteksi pembaruan otomatis langsung dari GitHub Releases (`updates/windows-x64.json`) dan menu **Help → Cek Update RAZBerry...**, lengkap dengan unduhan installer `RAZBerrySetup.exe` + verifikasi SHA-256.
 
@@ -74,7 +74,7 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
 4. Tunggu progress bar selesai mengekstrak file ke `%LocalAppData%\RAZBerry` (termasuk `Uninstall RAZBerry.exe` yang otomatis terpasang dalam satu paket).
 5. Setelah selesai, klik **Finish & Open** untuk langsung membuka RAZBerry Browser.
 
-> **Catatan:** Installer otomatis membuat folder **RAZBerry** di Start Menu berisi shortcut `RAZBerry`, `RAZBerry Private Mode`, dan `Remove RAZBerry`, serta mendaftarkannya di *Windows Settings → Installed Apps*.
+> **Rekomendasi Download Manager Bawaan:** Setelah menginstal RAZBerry, instal juga aplikasi desktop **[RAZ Download Manager (`RAZDownloadManager-1.0.1-setup.exe`)](https://github.com/razcreativestudio/razdownloadmanager/releases/download/v1.0.1/RAZDownloadManager-1.0.1-setup.exe)** sebagai **Download Manager Bawaan** agar ekstensi RAZ Download Manager di RAZBerry aktif penuh dengan akselerasi multi-koneksi & penangkap video.
 
 ### Cara Uninstall
 - Buka **Windows Settings → Apps → Installed Apps → RAZBerry Browser → Uninstall**, atau
