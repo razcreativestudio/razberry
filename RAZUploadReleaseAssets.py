@@ -125,7 +125,6 @@ def main():
     files = [
         (os.path.join(BASE_DIR, "dist", "razberry.installer.exe"), "razberry.installer.exe"),
         (os.path.join(BASE_DIR, "dist", "RAZBerrySetup.exe"), "RAZBerrySetup.exe"),
-        (os.path.join(BASE_DIR, "dist", "Uninstall RAZBerry.exe"), "Uninstall-RAZBerry.exe"),
     ]
 
     for local_path, asset_name in files:
