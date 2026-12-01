@@ -123,14 +123,38 @@ def main():
     rel = ensure_release(token)
 
     files = [
-        (os.path.join(BASE_DIR, "dist", "razberry.installer.exe"), "razberry.installer.exe"),
         (os.path.join(BASE_DIR, "dist", "RAZBerrySetup.exe"), "RAZBerrySetup.exe"),
     ]
 
     for local_path, asset_name in files:
         if os.path.exists(local_path):
-            print(f"[RAZ-RELEASE] SHA-256 {asset_name}: {sha256_file(local_path)}")
-        upload_asset(rel, token, local_path, asset_name)
+            digest = sha256_file(local_path)
+            size_bytes = os.path.getsize(local_path)
+            print(f"[RAZ-RELEASE] SHA-256 {asset_name}: {digest}")
+            upload_asset(rel, token, local_path, asset_name)
+
+            # Perbarui manifest Update Server (GitHub + razberry-www)
+            manifest = {
+                "app": "RAZBerry",
+                "channel": "release",
+                "platform": "windows-x64",
+                "version": TAG_NAME.lstrip("v"),
+                "tag": TAG_NAME,
+                "releaseDate": rel.get("published_at") or "",
+                "downloadUrl": f"https://github.com/{REPO}/releases/download/{TAG_NAME}/{asset_name}",
+                "sha256": digest,
+                "sizeBytes": size_bytes,
+                "notesUrl": f"https://github.com/{REPO}/releases/tag/{TAG_NAME}",
+                "notes": rel.get("body") or RELEASE_NAME,
+            }
+            for rel_dir in ("updates", os.path.join("razberry-www", "public", "updates")):
+                out_dir = os.path.join(BASE_DIR, rel_dir)
+                os.makedirs(out_dir, exist_ok=True)
+                out_file = os.path.join(out_dir, "windows-x64.json")
+                with open(out_file, "w", encoding="utf-8") as mf:
+                    json.dump(manifest, mf, indent=2)
+                    mf.write("\n")
+                print(f"[RAZ-RELEASE] Update manifest diperbarui: {out_file}")
 
     print(f"[RAZ-RELEASE] Selesai! Halaman rilis: {rel['html_url']}")
 

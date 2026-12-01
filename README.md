@@ -65,7 +65,6 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
 
 1. Download installer terbaru (`v1.19.8b-raz4`):
    - **Direct Download (`RAZBerrySetup.exe`, 143 MB)**: [Download RAZBerrySetup.exe](https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz4/RAZBerrySetup.exe)
-   - **Direct Download (`razberry.installer.exe`, 143 MB)**: [Download razberry.installer.exe](https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz4/razberry.installer.exe)
    - **Website Resmi**: [https://razberry.it-raz.com/download](https://razberry.it-raz.com/download)
    - **Halaman Rilis GitHub**: [Latest Release (`v1.19.8b-raz4`)](https://github.com/razcreativestudio/razberry/releases/latest)
 2. Klik dua kali file `RAZBerrySetup.exe`.

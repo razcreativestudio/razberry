@@ -278,9 +278,15 @@ if (Test-Path "$PSScriptRoot\RAZAddSingleFile.py") {
 }
 
 # 14. Memasang Ekstensi Bawaan RAZ Download Manager
-Write-Host "[13/13] Menjalankan RAZInstallDownloadManager (Bundling XPI & policies)..." -ForegroundColor Yellow
+Write-Host "[13/14] Menjalankan RAZInstallDownloadManager (Bundling XPI & policies)..." -ForegroundColor Yellow
 if (Test-Path "$PSScriptRoot\RAZInstallDownloadManager.py") {
     python "$PSScriptRoot\RAZInstallDownloadManager.py"
+}
+
+# 15. Mengintegrasikan GitHub Update Server (RAZUpdateManager)
+Write-Host "[14/14] Menjalankan RAZAddUpdateServer (Injeksi Update Checker)..." -ForegroundColor Yellow
+if (Test-Path "$PSScriptRoot\RAZAddUpdateServer.py") {
+    python "$PSScriptRoot\RAZAddUpdateServer.py"
 }
 
 Write-Host "============================================================" -ForegroundColor Magenta

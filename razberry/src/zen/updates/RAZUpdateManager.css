@@ -1,0 +1,183 @@
+/**
+ * ==============================================================================
+ * Metadata & Header File
+ * Proyek        : RAZBerry Browser
+ * File          : RAZUpdateManager.css
+ * Dibuat Pada   : 2026-12-01
+ * Author        : RAZ Creative Studio
+ * Deskripsi     : Styling UI Custom Modal untuk RAZBerry GitHub Update Checker
+ *                 bertema solid Black-Pink Raspberry.
+ * ==============================================================================
+ */
+
+#raz-update-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(10, 2, 4, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#raz-update-modal-overlay[hidden] {
+  display: none !important;
+}
+
+.raz-upd-modal {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  background: #120305;
+  color: #ffffff;
+  border: 1px solid #C72C48;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.raz-upd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #1A0508;
+  border-bottom: 1px solid #3D0E1A;
+}
+
+.raz-upd-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.raz-upd-badge {
+  background: #C72C48;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.raz-upd-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.raz-upd-close {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #ffb3c6;
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.raz-upd-close:hover {
+  background: #26080F;
+  border-color: #C72C48;
+  color: #ffffff;
+}
+
+.raz-upd-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.raz-upd-card {
+  background: #1A0508;
+  border: 1px solid #3D0E1A;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raz-upd-ver-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #f5d0db;
+}
+
+.raz-upd-notes {
+  font-size: 12px;
+  color: #e89bb0;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+  line-height: 1.45;
+}
+
+.raz-upd-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #26080F;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.raz-upd-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C72C48, #FF4081);
+  transition: width 0.2s ease;
+}
+
+.raz-upd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #1A0508;
+  border-top: 1px solid #3D0E1A;
+}
+
+.raz-upd-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.raz-upd-btn {
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #591425;
+  background: #26080F;
+  color: #ffffff;
+}
+
+.raz-upd-btn:hover {
+  border-color: #FF4081;
+  background: #3b0d18;
+}
+
+.raz-upd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.raz-upd-btn-primary {
+  background: #C72C48;
+  border-color: #FF4081;
+}
+
+.raz-upd-btn-primary:hover {
+  background: #D81B60;
+}

@@ -16,7 +16,6 @@ $DistBrowserDir   = Join-Path $RootDir "dist\RAZBerry"
 $PayloadZip       = Join-Path $RootDir "dist\razberry_payload_temp.zip"
 $OutputUninstExe  = Join-Path $RootDir "dist\Uninstall RAZBerry.exe"
 $OutputSetupExe   = Join-Path $RootDir "dist\RAZBerrySetup.exe"
-$OutputAliasExe   = Join-Path $RootDir "dist\razberry.installer.exe"
 $LogoBerry        = Join-Path $RootDir "razberry-www\public\logo-razberry.png"
 $LogoStudio       = Join-Path $RootDir "razberry-www\public\raz-creative-studio.png"
 $IconFile         = Join-Path $RootDir "dist\RAZBerry\RAZBerry.ico"
@@ -85,11 +84,9 @@ $setupArgs = @(
 & $CscExe @setupArgs
 if ($LASTEXITCODE -ne 0) { throw "Kompilasi RAZBerrySetup.exe gagal!" }
 
-# 4. Salin alias razberry.installer.exe & bersihkan zip sementara
-Copy-Item -Path $OutputSetupExe -Destination $OutputAliasExe -Force
+# 4. Bersihkan zip payload sementara
 if (Test-Path $PayloadZip) { Remove-Item $PayloadZip -Force }
 
 $FinalSizeMB = [math]::Round(((Get-Item $OutputSetupExe).Length / 1MB), 2)
 Write-Host "[RAZ-INSTALLER] SUKSES! Uninstaller : $OutputUninstExe" -ForegroundColor Green
 Write-Host "[RAZ-INSTALLER] SUKSES! Setup EXE   : $OutputSetupExe ($FinalSizeMB MB)" -ForegroundColor Green
-Write-Host "[RAZ-INSTALLER] SUKSES! Release EXE : $OutputAliasExe" -ForegroundColor Green

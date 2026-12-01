@@ -1,0 +1,13 @@
+{
+  "app": "RAZBerry",
+  "channel": "release",
+  "platform": "windows-x64",
+  "version": "1.19.8b-raz4",
+  "tag": "v1.19.8b-raz4",
+  "releaseDate": "2026-12-01T07:52:00Z",
+  "downloadUrl": "https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz4/RAZBerrySetup.exe",
+  "sha256": "0e0049f08f7ee28f2124a05fe72c07169d05648d7e879f9956da8947d932dee0",
+  "sizeBytes": 150219776,
+  "notesUrl": "https://github.com/razcreativestudio/razberry/releases/tag/v1.19.8b-raz4",
+  "notes": "RAZBerry SingleFile (.html & .zip), Submenu SingleFile, & RAZ Download Manager Extension v1.0.1"
+}
