@@ -58,6 +58,76 @@ export class RAZSingleFileChild extends JSWindowActorChild {
   }
 
   /**
+   * Menentukan ekstensi file dari MIME type untuk penamaan aset di mode ZIP.
+   */
+  #extFromMime(mime, fallback = "bin") {
+    const map = {
+      "image/png": "png",
+      "image/jpeg": "jpg",
+      "image/jpg": "jpg",
+      "image/webp": "webp",
+      "image/gif": "gif",
+      "image/svg+xml": "svg",
+      "image/x-icon": "ico",
+      "image/vnd.microsoft.icon": "ico",
+      "image/avif": "avif",
+      "font/woff2": "woff2",
+      "font/woff": "woff",
+      "font/ttf": "ttf",
+      "font/otf": "otf",
+      "application/font-woff": "woff",
+      "application/font-woff2": "woff2",
+      "text/css": "css",
+    };
+    const clean = (mime || "").split(";")[0].trim().toLowerCase();
+    return map[clean] || fallback;
+  }
+
+  /**
+   * Mengambil resource eksternal dan mengembalikan Data URL (mode SingleFile HTML)
+   * atau menyimpannya ke zipCollector dan mengembalikan path relatif (mode ZIP).
+   */
+  async #resolveAssetUrl(rawUrl, baseUrl, zipCollector = null, folder = "images", relativePrefix = "assets/") {
+    if (!rawUrl || typeof rawUrl !== "string") return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed.startsWith("#")) return trimmed || null;
+
+    if (trimmed.startsWith("data:")) {
+      if (!zipCollector) return trimmed;
+      const match = /^data:([^;,]+)?(;base64)?,(.*)$/is.exec(trimmed);
+      if (!match) return trimmed;
+      const mime = match[1] || "application/octet-stream";
+      const isB64 = Boolean(match[2]);
+      const payload = match[3] || "";
+      const b64 = isB64 ? payload : btoa(unescape(encodeURIComponent(decodeURIComponent(payload))));
+      return zipCollector.addBase64(folder, mime, b64, trimmed, relativePrefix);
+    }
+
+    let absUrl = trimmed;
+    try {
+      absUrl = new URL(trimmed, baseUrl).href;
+    } catch {
+      return null;
+    }
+
+    if (zipCollector && zipCollector.urlMap.has(absUrl)) {
+      return `${relativePrefix}${zipCollector.urlMap.get(absUrl)}`;
+    }
+
+    const dataUrl = await this.#fetchAsDataUrl(absUrl, baseUrl);
+    if (!dataUrl) return null;
+
+    if (!zipCollector) return dataUrl;
+
+    const match = /^data:([^;,]+)?;base64,(.*)$/is.exec(dataUrl);
+    if (!match) return dataUrl;
+    const mime = match[1] || "application/octet-stream";
+    const b64 = match[2] || "";
+    const targetFolder = mime.startsWith("font/") || /font/i.test(mime) ? "fonts" : folder;
+    return zipCollector.addBase64(targetFolder, mime, b64, absUrl, relativePrefix);
+  }
+
+  /**
    * Mengambil resource eksternal melalui Parent Actor (bebas CORS)
    * atau langsung di content untuk blob:/data:.
    */
@@ -176,9 +246,10 @@ export class RAZSingleFileChild extends JSWindowActorChild {
   }
 
   /**
-   * Memproses seluruh url(...) dan @import di dalam teks CSS menjadi Data URL.
+   * Memproses seluruh url(...) dan @import di dalam teks CSS menjadi Data URL
+   * atau path relatif aset (jika zipCollector aktif).
    */
-  async #inlineCssUrls(cssText, cssBaseUrl, depth = 0) {
+  async #inlineCssUrls(cssText, cssBaseUrl, depth = 0, zipCollector = null, relativePrefix = "assets/") {
     if (!cssText || depth > 4) return cssText;
 
     let processed = cssText;
@@ -197,7 +268,9 @@ export class RAZSingleFileChild extends JSWindowActorChild {
           const inlinedSub = await this.#inlineCssUrls(
             fetched.text,
             fetched.finalUrl,
-            depth + 1
+            depth + 1,
+            zipCollector,
+            relativePrefix
           );
           const wrapped = mediaQuery
             ? `@media ${mediaQuery} {\n${inlinedSub}\n}`
@@ -221,9 +294,15 @@ export class RAZSingleFileChild extends JSWindowActorChild {
 
     const urlMap = new Map();
     await this.#runPool([...uniqueUrls], async raw => {
-      const dataUrl = await this.#fetchAsDataUrl(raw, cssBaseUrl);
-      if (dataUrl) {
-        urlMap.set(raw, dataUrl);
+      const resolved = await this.#resolveAssetUrl(
+        raw,
+        cssBaseUrl,
+        zipCollector,
+        "images",
+        relativePrefix
+      );
+      if (resolved) {
+        urlMap.set(raw, resolved);
       }
     });
 
@@ -269,9 +348,10 @@ export class RAZSingleFileChild extends JSWindowActorChild {
   }
 
   /**
-   * Fungsi utama untuk meng-capture dokumen (atau iframe rekursif) menjadi HTML mandiri.
+   * Fungsi utama untuk meng-capture dokumen (atau iframe rekursif) menjadi HTML mandiri
+   * atau ke dalam struktur aset ZIP jika zipCollector diberikan.
    */
-  async #serializeDocument(doc, win, options, isRoot = true) {
+  async #serializeDocument(doc, win, options, isRoot = true, zipCollector = null) {
     const baseUrl = doc.baseURI || win.location.href;
 
     if (isRoot && options.loadDeferredImages) {
@@ -337,7 +417,13 @@ export class RAZSingleFileChild extends JSWindowActorChild {
       const pngUrl = canvasData.get(cid);
       if (pngUrl) {
         const img = doc.createElement("img");
-        img.setAttribute("src", pngUrl);
+        if (zipCollector) {
+          const b64 = pngUrl.split(",")[1] || "";
+          const relPath = zipCollector.addBase64("images", "image/png", b64, `canvas_${cid}`, "assets/");
+          img.setAttribute("src", relPath);
+        } else {
+          img.setAttribute("src", pngUrl);
+        }
         if (canvas.className) img.className = canvas.className;
         if (canvas.getAttribute("style")) img.setAttribute("style", canvas.getAttribute("style"));
         img.setAttribute("width", canvas.width);
@@ -379,15 +465,24 @@ export class RAZSingleFileChild extends JSWindowActorChild {
           const absUrl = new URL(href, baseUrl).href;
           const fetched = await this.#fetchCssText(absUrl);
           if (fetched?.text != null) {
+            const cssPrefix = zipCollector ? "../" : "assets/";
             const inlinedCss = await this.#inlineCssUrls(
               fetched.text,
-              fetched.finalUrl
+              fetched.finalUrl,
+              0,
+              zipCollector,
+              cssPrefix
             );
-            const styleEl = doc.createElement("style");
-            const media = link.getAttribute("media");
-            if (media) styleEl.setAttribute("media", media);
-            styleEl.textContent = inlinedCss;
-            link.replaceWith(styleEl);
+            if (zipCollector) {
+              const relCss = zipCollector.addText("css", "css", inlinedCss, absUrl, "assets/");
+              link.setAttribute("href", relCss);
+            } else {
+              const styleEl = doc.createElement("style");
+              const media = link.getAttribute("media");
+              if (media) styleEl.setAttribute("media", media);
+              styleEl.textContent = inlinedCss;
+              link.replaceWith(styleEl);
+            }
           }
         } catch {
           // Abaikan link CSS yang rusak
@@ -407,7 +502,10 @@ export class RAZSingleFileChild extends JSWindowActorChild {
         if (styleEl.textContent) {
           styleEl.textContent = await this.#inlineCssUrls(
             styleEl.textContent,
-            baseUrl
+            baseUrl,
+            0,
+            zipCollector,
+            "assets/"
           );
         }
         doneCss++;
@@ -419,7 +517,7 @@ export class RAZSingleFileChild extends JSWindowActorChild {
     await this.#runPool(styledEls, async el => {
       const styleVal = el.getAttribute("style");
       if (styleVal) {
-        el.setAttribute("style", await this.#inlineCssUrls(styleVal, baseUrl));
+        el.setAttribute("style", await this.#inlineCssUrls(styleVal, baseUrl, 0, zipCollector, "assets/"));
       }
     });
 
@@ -453,9 +551,15 @@ export class RAZSingleFileChild extends JSWindowActorChild {
       }
 
       await this.#runPool(imgTargets, async item => {
-        const dataUrl = await this.#fetchAsDataUrl(item.url, baseUrl);
-        if (dataUrl) {
-          item.el.setAttribute(item.attr, dataUrl);
+        const resolved = await this.#resolveAssetUrl(
+          item.url,
+          baseUrl,
+          zipCollector,
+          "images",
+          "assets/"
+        );
+        if (resolved) {
+          item.el.setAttribute(item.attr, resolved);
         }
         doneImgs++;
         if (isRoot && totalImgs > 0 && doneImgs % 3 === 0) {
@@ -485,10 +589,16 @@ export class RAZSingleFileChild extends JSWindowActorChild {
               frameDoc,
               frameWin,
               { ...options, loadDeferredImages: false },
-              false
+              false,
+              zipCollector
             );
-            cloneFrames[i].setAttribute("srcdoc", frameHtml);
-            cloneFrames[i].removeAttribute("src");
+            if (zipCollector) {
+              const relFrame = zipCollector.addText("frames", "html", frameHtml, `frame_${i}`, "assets/");
+              cloneFrames[i].setAttribute("src", relFrame);
+            } else {
+              cloneFrames[i].setAttribute("srcdoc", frameHtml);
+              cloneFrames[i].removeAttribute("src");
+            }
           }
         } catch {
           // Cross-origin iframe dilewati secara aman
@@ -551,6 +661,39 @@ export class RAZSingleFileChild extends JSWindowActorChild {
     return `${doctype}${banner}${htmlOutput}`;
   }
 
+  /**
+   * Membuat kolektor aset untuk mode Save to ZIP.
+   */
+  #createZipCollector() {
+    const assets = [];
+    const urlMap = new Map();
+    let counter = 0;
+
+    const register = (folder, ext, sourceKey, payloadObj, relativePrefix) => {
+      if (sourceKey && urlMap.has(sourceKey)) {
+        return `${relativePrefix}${urlMap.get(sourceKey)}`;
+      }
+      counter += 1;
+      const internalPath = `${folder}/asset_${counter}.${ext}`;
+      const zipPath = `assets/${internalPath}`;
+      if (sourceKey) urlMap.set(sourceKey, internalPath);
+      assets.push({ zipPath, ...payloadObj });
+      return `${relativePrefix}${internalPath}`;
+    };
+
+    return {
+      assets,
+      urlMap,
+      addBase64: (folder, mime, base64, sourceKey, relativePrefix = "assets/") => {
+        const ext = this.#extFromMime(mime, "bin");
+        return register(folder, ext, sourceKey, { base64 }, relativePrefix);
+      },
+      addText: (folder, ext, text, sourceKey, relativePrefix = "assets/") => {
+        return register(folder, ext, sourceKey, { text }, relativePrefix);
+      },
+    };
+  }
+
   async #capturePage(options) {
     const doc = this.document;
     const win = this.contentWindow;
@@ -560,18 +703,46 @@ export class RAZSingleFileChild extends JSWindowActorChild {
 
     try {
       const startTime = Date.now();
-      const html = await this.#serializeDocument(doc, win, options, true);
-      this.#reportProgress("done", 95, 100, "Menyimpan file HTML...");
+      const saveAsZip = Boolean(options.saveAsZip);
+      const zipCollector = saveAsZip ? this.#createZipCollector() : null;
+
+      const html = await this.#serializeDocument(
+        doc,
+        win,
+        options,
+        true,
+        zipCollector
+      );
+      this.#reportProgress(
+        "done",
+        95,
+        100,
+        saveAsZip ? "Mengemas ke dalam file ZIP..." : "Menyimpan file HTML..."
+      );
 
       const now = new Date();
       const stamp = now.toISOString().slice(0, 19).replace(/[:T]/g, "-");
       const suggestedName = `${doc.title || win.location.hostname || "razberry-page"}_${stamp}`;
 
-      const saveRes = await this.sendQuery("RAZSingleFile:SaveToFile", {
-        html,
-        suggestedName,
-        quickSave: Boolean(options.quickSave),
-      });
+      const saveRes = saveAsZip
+        ? await this.sendQuery("RAZSingleFile:SaveToZip", {
+            html,
+            assets: zipCollector.assets,
+            manifest: {
+              generator: "RAZBerry SingleFile ZIP Archiver",
+              url: win.location.href,
+              title: doc.title || "",
+              savedAt: now.toISOString(),
+              assetCount: zipCollector.assets.length,
+            },
+            suggestedName,
+            quickSave: Boolean(options.quickSave),
+          })
+        : await this.sendQuery("RAZSingleFile:SaveToFile", {
+            html,
+            suggestedName,
+            quickSave: Boolean(options.quickSave),
+          });
 
       await this.sendQuery("RAZSingleFile:ClearCache", {});
 
@@ -584,6 +755,7 @@ export class RAZSingleFileChild extends JSWindowActorChild {
         filePath: saveRes.filePath,
         fileName: saveRes.fileName,
         byteLength: saveRes.byteLength,
+        assetCount: saveRes.assetCount ?? 0,
         elapsedMs: Date.now() - startTime,
       };
     } catch (err) {

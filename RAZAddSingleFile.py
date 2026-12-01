@@ -35,6 +35,9 @@ FILES_TO_INJECT = {
 
 
 def patch_actors_manager(content: str) -> str:
+    # Perbaiki pattern matches jika sebelumnya memakai <all_urls>
+    if 'matches: ["<all_urls>"]' in content:
+        content = content.replace('matches: ["<all_urls>"]', 'matches: ["*://*/*", "file://*/*"]')
     if "RAZSingleFile:" in content:
         return content
     anchor = "let JSWINDOWACTORS = {"
@@ -47,7 +50,7 @@ def patch_actors_manager(content: str) -> str:
       esModuleURI: "resource:///actors/RAZSingleFileChild.sys.mjs",
     },
     allFrames: true,
-    matches: ["<all_urls>"],
+    matches: ["*://*/*", "file://*/*"],
   },"""
     if anchor not in content:
         raise RuntimeError("Anchor JSWINDOWACTORS tidak ditemukan di ZenActorsManager.sys.mjs")
@@ -88,22 +91,48 @@ def patch_browser_xhtml(content: str) -> str:
         )
         content = content.replace(pa_anchor, f"{pa_anchor}\n{pa_btn}", 1)
 
-    # 3. Inject context menu items
-    if "raz-context-singlefile-save" not in content:
-        ctx_anchor = '<menuitem id="context-savepage"\n                data-l10n-id="main-context-menu-page-save"\n                />'
-        if ctx_anchor not in content:
-            raise RuntimeError("Anchor context-savepage tidak ditemukan di browser.xhtml")
-        ctx_items = (
-            '      <menuseparator id="raz-singlefile-separator"/>\n'
-            '      <menuitem id="raz-context-singlefile-save"\n'
-            '                label="Simpan Halaman sebagai SingleFile"/>\n'
-            '      <menuitem id="raz-context-singlefile-selection"\n'
-            '                label="Simpan Teks Terpilih (SingleFile)"\n'
-            '                hidden="true"/>\n'
-            '      <menuitem id="raz-context-singlefile-annotate"\n'
-            '                label="Anotasi &amp; Simpan SingleFile"/>'
-        )
-        content = content.replace(ctx_anchor, f"{ctx_anchor}\n{ctx_items}", 1)
+    # 3. Inject nested SingleFile submenu di #contentAreaContextMenu
+    submenu_xml = (
+        '      <menuseparator id="raz-singlefile-separator"/>\n'
+        '      <menu id="raz-singlefile-menu"\n'
+        '            label="SingleFile">\n'
+        '        <menupopup id="raz-singlefile-menupopup">\n'
+        '          <menuitem id="raz-sf-ctx-save" label="Save page with SingleFile"/>\n'
+        '          <menuitem id="raz-sf-ctx-save-zip" label="Save page &amp; assets as ZIP (.zip)"/>\n'
+        '          <menuitem id="raz-sf-ctx-annotate" label="Annotate and save the page..."/>\n'
+        '          <menuseparator/>\n'
+        '          <menuitem id="raz-sf-ctx-selection" label="Save selection"/>\n'
+        '          <menuitem id="raz-sf-ctx-selected-tabs" label="Save selected tabs"/>\n'
+        '          <menuitem id="raz-sf-ctx-unpinned-tabs" label="Save unpinned tabs"/>\n'
+        '          <menuitem id="raz-sf-ctx-all-tabs" label="Save all tabs"/>\n'
+        '          <menuseparator/>\n'
+        '          <menu id="raz-sf-ctx-autosave-menu" label="Auto-save">\n'
+        '            <menupopup id="raz-sf-ctx-autosave-popup">\n'
+        '              <menuitem id="raz-sf-autosave-disabled" type="radio" name="raz-sf-autosave" label="Disabled" checked="true"/>\n'
+        '              <menuitem id="raz-sf-autosave-tab" type="radio" name="raz-sf-autosave" label="Auto-save this tab"/>\n'
+        '              <menuitem id="raz-sf-autosave-unpinned" type="radio" name="raz-sf-autosave" label="Auto-save unpinned tabs"/>\n'
+        '              <menuitem id="raz-sf-autosave-all" type="radio" name="raz-sf-autosave" label="Auto-save all tabs"/>\n'
+        '            </menupopup>\n'
+        '          </menu>\n'
+        '          <menuseparator/>\n'
+        '          <menuitem id="raz-sf-ctx-batch-urls" label="Batch save URLs..."/>\n'
+        '          <menuitem id="raz-sf-ctx-pending-saves" label="View pending saves..."/>\n'
+        '        </menupopup>\n'
+        '      </menu>'
+    )
+
+    import re
+    # Hapus blok SingleFile lama (flat atau submenu) jika sudah ada agar selalu up-to-date
+    content = re.sub(
+        r'\s*<menuseparator id="raz-singlefile-separator"/>.*?(?=\s*<menu id="fill-login")',
+        "",
+        content,
+        flags=re.DOTALL,
+    )
+    ctx_anchor = '<menuitem id="context-savepage"\n                data-l10n-id="main-context-menu-page-save"\n                />'
+    if ctx_anchor not in content:
+        raise RuntimeError("Anchor context-savepage tidak ditemukan di browser.xhtml")
+    content = content.replace(ctx_anchor, f"{ctx_anchor}\n{submenu_xml}", 1)
 
     return content
 
@@ -154,6 +183,20 @@ def main():
             print(f"[RAZ] Injected: {zip_entry}")
 
     shutil.move(tmp_omni, OMNI_PATH)
+
+    # Bersihkan startupCache agar browser langsung membaca modul & UI terbaru
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
+    if local_app_data:
+        for profile_root in ("razberry", "zen"):
+            root_path = os.path.join(local_app_data, profile_root)
+            if not os.path.exists(root_path):
+                continue
+            for cur, dirs, _ in os.walk(root_path):
+                for d in list(dirs):
+                    if d.lower() == "startupcache":
+                        shutil.rmtree(os.path.join(cur, d), ignore_errors=True)
+                        print(f"[RAZ] StartupCache dibersihkan: {os.path.join(cur, d)}")
+
     print("[RAZ] Integrasi RAZBerry SingleFile ke browser/omni.ja selesai sukses!")
 
 

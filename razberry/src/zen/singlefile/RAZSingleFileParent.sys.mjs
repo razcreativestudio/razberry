@@ -12,6 +12,8 @@
  * ==============================================================================
  */
 
+import { setTimeout, clearTimeout } from "resource://gre/modules/Timer.sys.mjs";
+
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   Downloads: "resource://gre/modules/Downloads.sys.mjs",
@@ -91,6 +93,9 @@ export class RAZSingleFileParent extends JSWindowActorParent {
 
       case "RAZSingleFile:SaveToFile":
         return this.#handleSaveToFile(message.data);
+
+      case "RAZSingleFile:SaveToZip":
+        return this.#handleSaveToZip(message.data);
 
       case "RAZSingleFile:OpenFile":
         return this.#handleFileShellAction(message.data?.filePath, "launch");
@@ -222,6 +227,127 @@ export class RAZSingleFileParent extends JSWindowActorParent {
       };
     } catch (err) {
       return { ok: false, error: err?.message || "Gagal menulis file HTML" };
+    }
+  }
+
+  /**
+   * Menyimpan index.html dan seluruh aset (CSS, gambar, font, iframe) ke 1 file ZIP
+   * menggunakan nsIZipWriter bawaan Gecko.
+   */
+  async #handleSaveToZip({ html, assets, manifest, suggestedName, quickSave }) {
+    let zipWriter = null;
+    try {
+      const win = this.browsingContext?.topChromeWindow;
+      const cleanName = sanitizeFileName(suggestedName);
+      let targetPath = null;
+
+      if (quickSave) {
+        const downloadsDir = await lazy.Downloads.getPreferredDownloadsDirectory();
+        targetPath = await getUniqueFilePath(downloadsDir, cleanName, ".zip");
+      } else {
+        if (!win) {
+          return { ok: false, error: "Chrome window tidak tersedia" };
+        }
+        const picker = Cc["@mozilla.org/filepicker;1"].createInstance(
+          Ci.nsIFilePicker
+        );
+        picker.init(
+          win.browsingContext,
+          "Simpan Halaman & Aset sebagai ZIP (RAZBerry)",
+          Ci.nsIFilePicker.modeSave
+        );
+        picker.defaultString = `${cleanName}.zip`;
+        picker.defaultExtension = "zip";
+        picker.appendFilter("ZIP Archive (*.zip)", "*.zip");
+        picker.appendFilters(Ci.nsIFilePicker.filterAll);
+
+        const pickerResult = await new Promise(resolve => {
+          picker.open(res => resolve(res));
+        });
+
+        if (
+          pickerResult !== Ci.nsIFilePicker.returnOK &&
+          pickerResult !== Ci.nsIFilePicker.returnReplace
+        ) {
+          return { ok: false, canceled: true };
+        }
+        targetPath = picker.file.path;
+      }
+
+      const nsFile = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
+      nsFile.initWithPath(targetPath);
+
+      zipWriter = Cc["@mozilla.org/zipwriter;1"].createInstance(Ci.nsIZipWriter);
+      // PR_WRONLY (0x02) | PR_CREATE_FILE (0x08) | PR_TRUNCATE (0x20) = 0x2A
+      zipWriter.open(nsFile, 0x2a);
+
+      const addBinaryEntry = (entryName, byteString) => {
+        const stream = Cc["@mozilla.org/io/string-input-stream;1"].createInstance(
+          Ci.nsIStringInputStream
+        );
+        stream.setByteStringData(byteString);
+        zipWriter.addEntryStream(
+          entryName,
+          Date.now() * 1000,
+          Ci.nsIZipWriter.COMPRESSION_DEFAULT,
+          stream,
+          false
+        );
+      };
+
+      const utf8Encoder = new TextEncoder();
+      const encodeUtf8ByteString = str => {
+        const bytes = utf8Encoder.encode(str || "");
+        const chunkSize = 0x8000;
+        let out = "";
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return out;
+      };
+
+      // 1. Tambahkan index.html
+      addBinaryEntry("index.html", encodeUtf8ByteString(html));
+
+      // 2. Tambahkan manifest metadata
+      if (manifest) {
+        addBinaryEntry(
+          "razberry-manifest.json",
+          encodeUtf8ByteString(JSON.stringify(manifest, null, 2))
+        );
+      }
+
+      // 3. Tambahkan seluruh aset yang dikumpulkan
+      const seenPaths = new Set(["index.html", "razberry-manifest.json"]);
+      for (const asset of assets || []) {
+        if (!asset?.zipPath || seenPaths.has(asset.zipPath)) continue;
+        seenPaths.add(asset.zipPath);
+
+        if (typeof asset.text === "string") {
+          addBinaryEntry(asset.zipPath, encodeUtf8ByteString(asset.text));
+        } else if (typeof asset.base64 === "string") {
+          addBinaryEntry(asset.zipPath, atob(asset.base64));
+        }
+      }
+
+      zipWriter.close();
+      zipWriter = null;
+
+      const fileInfo = await IOUtils.stat(targetPath);
+      return {
+        ok: true,
+        filePath: targetPath,
+        fileName: PathUtils.filename(targetPath),
+        byteLength: fileInfo?.size ?? 0,
+        assetCount: (assets || []).length,
+      };
+    } catch (err) {
+      try {
+        zipWriter?.close();
+      } catch {
+        // Abaikan
+      }
+      return { ok: false, error: err?.message || "Gagal membuat arsip ZIP" };
     }
   }
 

@@ -4,25 +4,38 @@
  * Proyek        : RAZBerry Browser
  * File          : RAZSingleFile.css
  * Dibuat Pada   : 2026-11-30
+ * Diperbarui    : 2026-12-01 (Submenu SingleFile, Batch Save, & Pending Queue UI)
  * Author        : RAZ Creative Studio
- * Deskripsi     : Styling UI untuk fitur RAZBerry SingleFile (Page Action Icon
- *                 dan Custom Modal bertema solid Black-Pink Raspberry).
+ * Deskripsi     : Styling UI untuk fitur RAZBerry SingleFile (Page Action Icon,
+ *                 Context Menu Icon, Custom Modal, Batch URLs, & Queue Viewer).
  * ==============================================================================
  */
 
 #raz-singlefile-page-action {
   list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF4081' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M12 18v-6'/%3E%3Cpath d='m9 15 3 3 3-3'/%3E%3C/svg%3E");
   transition: transform 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+#raz-singlefile-page-action > .urlbar-icon {
+  width: 16px;
+  height: 16px;
+  list-style-image: inherit;
 }
 
 #raz-singlefile-page-action:hover {
   transform: scale(1.08);
 }
 
-#raz-singlefile-modal-overlay {
+#raz-singlefile-modal-overlay,
+#raz-singlefile-extra-overlay {
   position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   inset: 0;
-  z-index: 99999;
+  z-index: 2147483647;
   background: rgba(10, 2, 4, 0.72);
   display: flex;
   align-items: center;
@@ -30,12 +43,13 @@
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-#raz-singlefile-modal-overlay[hidden] {
+#raz-singlefile-modal-overlay[hidden],
+#raz-singlefile-extra-overlay[hidden] {
   display: none !important;
 }
 
 .raz-sf-modal {
-  width: 440px;
+  width: 460px;
   max-width: calc(100vw - 32px);
   background: #120305;
   color: #ffffff;
@@ -101,6 +115,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 .raz-sf-page-info {
@@ -126,6 +142,35 @@
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 2px;
+}
+
+.raz-sf-format-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.raz-sf-format-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1A0508;
+  border: 1px solid #3D0E1A;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.raz-sf-format-pill:has(input:checked) {
+  border-color: #FF4081;
+  background: #2e0914;
+}
+
+.raz-sf-format-pill input[type="radio"] {
+  accent-color: #FF4081;
+  cursor: pointer;
 }
 
 .raz-sf-options {
@@ -216,6 +261,73 @@
   padding: 10px 12px;
   font-size: 12.5px;
   color: #ffb8c6;
+}
+
+.raz-sf-textarea {
+  width: 100%;
+  min-height: 130px;
+  background: #1A0508;
+  color: #ffffff;
+  border: 1px solid #591425;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.raz-sf-textarea:focus {
+  outline: none;
+  border-color: #FF4081;
+}
+
+.raz-sf-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.raz-sf-queue-item {
+  background: #1A0508;
+  border: 1px solid #3D0E1A;
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.raz-sf-queue-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.raz-sf-queue-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.raz-sf-queue-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #26080F;
+  color: #FF4081;
+  flex-shrink: 0;
+}
+
+.raz-sf-queue-sub {
+  font-size: 11px;
+  color: #e89bb0;
+  word-break: break-all;
 }
 
 .raz-sf-footer {
