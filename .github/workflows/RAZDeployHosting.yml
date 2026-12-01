@@ -63,4 +63,6 @@ jobs:
           protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./razberry-www/dist/
           server-dir: ${{ secrets.FTP_REMOTE_DIR || '/' }}
+          timeout: 180000
+          security: loose
           dangerous-clean-slate: false
