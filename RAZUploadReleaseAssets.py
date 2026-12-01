@@ -17,8 +17,8 @@ import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = "razcreativestudio/razberry"
-TAG_NAME = "v1.19.8b-raz4"
-RELEASE_NAME = "RAZBerry Browser 1.19.8b-raz4 (Windows Installer)"
+TAG_NAME = "v1.19.8b-raz5"
+RELEASE_NAME = "RAZBerry Browser 1.19.8b-raz5 (Windows Installer)"
 
 
 def get_github_token():
@@ -71,14 +71,13 @@ def ensure_release(token):
         "prerelease": False,
         "draft": False,
         "body": (
-            "## RAZBerry Browser `1.19.8b-raz4`\n"
+            "## RAZBerry Browser `1.19.8b-raz5`\n"
             "**Designed by RAZ Creative Studio** — [razberry.it-raz.com](https://razberry.it-raz.com/)\n\n"
-            "### ✨ Fitur Baru & Perbaikan di Rilis Ini\n"
-            "- **RAZBerry SingleFile (`Ctrl+Shift+Y` & Submenu Klik Kanan `SingleFile >`)**:\n"
-            "  - `Save page with SingleFile` (.html mandiri) & `Save page & assets as ZIP (.zip)` (menyimpan `index.html` + semua aset CSS/gambar/font/iframe ke 1 file `.zip`).\n"
-            "  - `Annotate and save the page...`, `Save selection`, `Save selected/unpinned/all tabs`, `Auto-save >`, `Batch save URLs...`, dan `View pending saves...` (dengan tombol **Buka** & **Folder** langsung).\n"
-            "- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis di toolbar RAZBerry. Sangat direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) (`RAZDownloadManager-1.0.1-setup.exe`) untuk akselerasi unduhan penuh.\n"
-            "- Standalone Windows Installer (`razberry.installer.exe` / `RAZBerrySetup.exe`) & Uninstaller (`Uninstall-RAZBerry.exe`).\n"
+            "### ✨ Fitur Baru di Rilis Ini\n"
+            "- **GitHub Update Server (`RAZUpdateManager`)**: Deteksi otomatis pembaruan RAZBerry langsung dari GitHub (`updates/windows-x64.json` & Releases API), cek manual lewat **Help → Cek Update RAZBerry...**, lengkap dengan progress download, verifikasi SHA-256, dan peluncuran installer 1-klik.\n"
+            "- **RAZBerry SingleFile (`Ctrl+Shift+Y` & Submenu Klik Kanan `SingleFile >`)**: `Save page with SingleFile` (.html), `Save page & assets as ZIP (.zip)`, `Annotate and save`, `Save selection`, `Save selected/unpinned/all tabs`, `Auto-save >`, `Batch save URLs...`, & `View pending saves...`.\n"
+            "- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis. Direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) (`RAZDownloadManager-1.0.1-setup.exe`).\n"
+            "- Installer tunggal `RAZBerrySetup.exe` (sudah termasuk `Uninstall RAZBerry.exe` otomatis saat instalasi).\n"
         ),
     }).encode("utf-8")
     _, rel = api_request(f"https://api.github.com/repos/{REPO}/releases", token, method="POST", data=payload)

@@ -2,12 +2,12 @@
   "app": "RAZBerry",
   "channel": "release",
   "platform": "windows-x64",
-  "version": "1.19.8b-raz4",
-  "tag": "v1.19.8b-raz4",
-  "releaseDate": "2026-12-01T07:52:00Z",
-  "downloadUrl": "https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz4/RAZBerrySetup.exe",
-  "sha256": "0e0049f08f7ee28f2124a05fe72c07169d05648d7e879f9956da8947d932dee0",
-  "sizeBytes": 150219776,
-  "notesUrl": "https://github.com/razcreativestudio/razberry/releases/tag/v1.19.8b-raz4",
-  "notes": "RAZBerry SingleFile (.html & .zip), Submenu SingleFile, & RAZ Download Manager Extension v1.0.1"
+  "version": "1.19.8b-raz5",
+  "tag": "v1.19.8b-raz5",
+  "releaseDate": "2026-12-01T08:01:34Z",
+  "downloadUrl": "https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz5/RAZBerrySetup.exe",
+  "sha256": "d88acc6420b4fd25e198bf4926f31cc3fcef78ca5d77e12061e764864fabcc19",
+  "sizeBytes": 150225408,
+  "notesUrl": "https://github.com/razcreativestudio/razberry/releases/tag/v1.19.8b-raz5",
+  "notes": "## RAZBerry Browser `1.19.8b-raz5`\n**Designed by RAZ Creative Studio** \u2014 [razberry.it-raz.com](https://razberry.it-raz.com/)\n\n### \u2728 Fitur Baru di Rilis Ini\n- **GitHub Update Server (`RAZUpdateManager`)**: Deteksi otomatis pembaruan RAZBerry langsung dari GitHub (`updates/windows-x64.json` & Releases API), cek manual lewat **Help \u2192 Cek Update RAZBerry...**, lengkap dengan progress download, verifikasi SHA-256, dan peluncuran installer 1-klik.\n- **RAZBerry SingleFile (`Ctrl+Shift+Y` & Submenu Klik Kanan `SingleFile >`)**: `Save page with SingleFile` (.html), `Save page & assets as ZIP (.zip)`, `Annotate and save`, `Save selection`, `Save selected/unpinned/all tabs`, `Auto-save >`, `Batch save URLs...`, & `View pending saves...`.\n- **RAZ Download Manager Extension `v1.0.1`** (`integration@razdownloadmanager.com`): Terpasang otomatis. Direkomendasikan menginstal aplikasi desktop [RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest) (`RAZDownloadManager-1.0.1-setup.exe`).\n- Installer tunggal `RAZBerrySetup.exe` (sudah termasuk `Uninstall RAZBerry.exe` otomatis saat instalasi).\n"
 }

@@ -46,6 +46,8 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
    Simpan halaman web utuh beserta CSS, gambar, web font, dan nested iframe ke dalam **1 file `.html` mandiri** yang bisa dibuka kapan saja tanpa koneksi internet. Dilengkapi mode anotasi (highlight teks, hapus elemen pengganggu, catatan tempel) dan mode simpan teks terpilih saja.
 9. **RAZ Download Manager Extension (Terpasang Otomatis)**  
    Ekstensi resmi `integration@razdownloadmanager.com` (`v1.0.1`) sudah langsung terpasang di RAZBerry. **Sangat direkomendasikan** untuk menginstal aplikasi desktop **[RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest)** (`RAZDownloadManager-1.0.1-setup.exe`) agar fitur akselerasi unduhan multi-koneksi, penangkap video/stream, dan *native messaging* berjalan maksimal!
+10. **RAZBerry GitHub Update Server (`RAZUpdateManager`)**  
+    Deteksi pembaruan otomatis langsung dari GitHub Releases (`updates/windows-x64.json`) dan menu **Help → Cek Update RAZBerry...**, lengkap dengan unduhan installer `RAZBerrySetup.exe` + verifikasi SHA-256.
 
 ---
 
@@ -63,10 +65,10 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
 
 ## Cara Install (Windows 10 / 11)
 
-1. Download installer terbaru (`v1.19.8b-raz4`):
-   - **Direct Download (`RAZBerrySetup.exe`, 143 MB)**: [Download RAZBerrySetup.exe](https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz4/RAZBerrySetup.exe)
+1. Download installer terbaru (`v1.19.8b-raz5`):
+   - **Direct Download (`RAZBerrySetup.exe`, 143 MB)**: [Download RAZBerrySetup.exe](https://github.com/razcreativestudio/razberry/releases/download/v1.19.8b-raz5/RAZBerrySetup.exe)
    - **Website Resmi**: [https://razberry.it-raz.com/download](https://razberry.it-raz.com/download)
-   - **Halaman Rilis GitHub**: [Latest Release (`v1.19.8b-raz4`)](https://github.com/razcreativestudio/razberry/releases/latest)
+   - **Halaman Rilis GitHub**: [Latest Release (`v1.19.8b-raz5`)](https://github.com/razcreativestudio/razberry/releases/latest)
 2. Klik dua kali file `RAZBerrySetup.exe`.
 3. Pada jendela **RAZBerry Setup Wizard**, klik tombol **Install**.
 4. Tunggu progress bar selesai mengekstrak file ke `%LocalAppData%\RAZBerry` (termasuk `Uninstall RAZBerry.exe` yang otomatis terpasang dalam satu paket).

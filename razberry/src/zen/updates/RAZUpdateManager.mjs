@@ -11,7 +11,7 @@
  * ==============================================================================
  */
 
-const CURRENT_DEFAULT_TAG = "v1.19.8b-raz4";
+const CURRENT_DEFAULT_TAG = "v1.19.8b-raz5";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // Cek otomatis setiap 6 jam
 
 const UPDATE_ENDPOINTS = [
