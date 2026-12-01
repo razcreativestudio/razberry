@@ -1,6 +1,4 @@
 ---
-import Image from 'astro/components/Image.astro'
-import ComImage from '~/assets/ComImage.png'
 import Button from '~/components/Button.astro'
 import CheckIcon from '~/icons/CheckIcon.astro'
 import GitHubIcon from '~/icons/GitHubIcon.astro'
@@ -84,16 +82,5 @@ const {
   <div class="flex flex-col items-center gap-3">
     <span class="text-xs font-semibold uppercase tracking-widest opacity-60">Ikuti Sosial Media Kami</span>
     <SocialMediaStrip />
-  </div>
-
-  <div
-    class="mt-4 w-full max-w-5xl overflow-hidden rounded-2xl border p-2"
-    style="background: var(--color-dark-secondary); border-color: var(--color-border); box-shadow: var(--shadow-card);"
-  >
-    <Image
-      src={ComImage}
-      alt={community.images.community.alt}
-      class="w-full rounded-xl"
-    />
   </div>
 </section>
