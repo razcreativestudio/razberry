@@ -2,11 +2,10 @@
 import { Modal, ModalBody, ModalHeader } from 'free-astro-components'
 import Button from '~/components/Button.astro'
 import Description from '~/components/Description.astro'
-import ReleaseNoteItem from '~/components/ReleaseNoteItem.astro'
 import ArrowUpIcon from '~/icons/ArrowUp.astro'
 import Layout from '~/layouts/Layout.astro'
-import { releaseNotes as releaseNotesData, releaseNotesTwilight } from '~/release-notes'
 import { getLocale, getUI } from '~/utils/i18n'
+import { formatInlineMarkdown, loadLocalUpdateHistories } from '~/utils/razHistory'
 export { getStaticPaths } from '~/utils/i18n'
 
 const locale = getLocale(Astro)
@@ -15,36 +14,109 @@ const {
   routes: { releaseNotes },
   layout,
 } = getUI(locale)
+
+const histories = loadLocalUpdateHistories()
+const latestDate = histories[0]?.date ?? '2026-12-01'
+const latestVersion = histories[0]?.version || 'v1.19.8b-raz5'
 ---
 
 <Layout title={layout.releaseNotes.title}>
-  <main class="container flex h-full min-h-[1000px] flex-1 flex-col items-center justify-center py-4">
-    <div id="release-notes" class="flex min-h-screen w-full flex-col justify-center gap-8">
-      <Description class="mt-48 text-6xl font-bold">{releaseNotes.topSection.title}</Description>
-      <p
-        class="text-base opacity-55"
-        set:html={releaseNotes.topSection.description.replaceAll(
-          '{latestVersion}',
-          releaseNotesData[0].version
-        )}
-      />
-      <div class="mt-8 flex w-fit flex-col gap-4 sm:mr-0 sm:flex-row sm:items-center">
-        <Button class="flex" isPrimary href="/donate">
-          {releaseNotes.list.support}
-        </Button>
-        <Button id="navigate-to-version" href="#" class="flex" localePath={false}>
-          {releaseNotes.list.navigateToVersion}
-        </Button>
+  <main class="container flex h-full min-h-[1000px] flex-1 flex-col items-center py-4">
+    <div id="release-notes" class="flex min-h-screen w-full max-w-5xl flex-col gap-8">
+      <div class="mt-36 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="raz-section-label">RAZBerry Update History</span>
+          <span
+            id="github-sync-badge"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#C72C48]/60 bg-[#1A0508] px-3 py-1 text-xs font-semibold text-[#FF80AB]"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#FF4081]"></span>
+            <span>Synced with GitHub docs/</span>
+          </span>
+        </div>
+        <Description class="text-5xl font-extrabold sm:text-6xl">{releaseNotes.topSection.title}</Description>
+        <p class="max-w-2xl text-base opacity-75">
+          Riwayat pembaruan resmi <strong>RAZBerry Browser</strong> langsung dari dokumentasi{' '}
+          <a
+            href="https://github.com/razcreativestudio/razberry/tree/main/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline text-[#FF4081]"
+          >
+            GitHub docs/
+          </a>{' '}
+          (rilis terbaru: <strong>{latestVersion}</strong> — {latestDate}).
+        </p>
+        <div class="mt-4 flex w-fit flex-col gap-4 sm:flex-row sm:items-center">
+          <Button class="flex" isPrimary href="/download">
+            Download {latestVersion}
+          </Button>
+          <Button id="navigate-to-version" href="#" class="flex" localePath={false}>
+            Pilih Tanggal / Versi
+          </Button>
+          <Button
+            href="https://github.com/razcreativestudio/razberry/releases"
+            target="_blank"
+            localePath={false}
+          >
+            GitHub Releases
+          </Button>
+        </div>
       </div>
-      {releaseNotesTwilight.features.length || releaseNotesTwilight.fixes.length ? (
-        <ReleaseNoteItem {...releaseNotesTwilight} isTwilight />
-      ) : null}
-      {releaseNotesData.map(notes => (
-        <ReleaseNoteItem {...notes} />
-      ))}
+
+      <div id="live-github-updates" class="flex flex-col gap-6"></div>
+
+      <div id="static-history-list" class="flex flex-col gap-6">
+        {histories.map(entry => (
+          <article
+            id={`history-${entry.date}`}
+            data-history-date={entry.date}
+            class="raz-card flex flex-col gap-4 rounded-2xl border p-6 sm:p-8"
+            style="background: var(--color-dark-secondary); border-color: var(--color-border);"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="rounded-full bg-[#C72C48] px-3 py-1 text-xs font-bold text-white">
+                  {entry.date}
+                </span>
+                {entry.version ? (
+                  <span class="rounded-full border border-[#FF4081]/50 bg-[#26080F] px-3 py-1 text-xs font-semibold text-[#FF80AB]">
+                    {entry.version}
+                  </span>
+                ) : null}
+                <h2 class="text-xl font-bold text-white sm:text-2xl">{entry.title}</h2>
+              </div>
+              <a
+                href={`https://github.com/razcreativestudio/razberry/blob/main/docs/${entry.filename}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-[#FF80AB] hover:underline"
+              >
+                {entry.filename} ↗
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              {entry.sections.map(sec => (
+                <div class="flex flex-col gap-2">
+                  <h3 class="text-sm font-bold uppercase tracking-wider text-[#FF4081]">
+                    {sec.heading}
+                  </h3>
+                  <ul class="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-white/85">
+                    {sec.bullets.map(item => (
+                      <li set:html={formatInlineMarkdown(item)} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </main>
-  <Button id="scroll-top" isPrimary class="fixed right-8 bottom-8" onclick="window.scrollTo(0, 0)">
+
+  <Button id="scroll-top" isPrimary class="fixed right-8 bottom-8 hidden" onclick="window.scrollTo(0, 0)">
     <p class="hidden items-center gap-2 sm:flex">
       {releaseNotes.backToTop}
       <ArrowUpIcon aria-hidden="true" class="size-4" />
@@ -52,84 +124,117 @@ const {
     <ArrowUpIcon aria-label="Back to the top" class="size-4 sm:hidden" />
   </Button>
 </Layout>
+
 <Modal id="version-modal" class="!bg-paper border-dark m-auto border">
   <ModalHeader class="border-dark border-b">
-    <p class="text-dark text-4xl font-bold">{releaseNotes.chooseVersion}</p>
+    <p class="text-dark text-3xl font-bold">Pilih Tanggal Update</p>
   </ModalHeader>
   <ModalBody>
-    <div id="version-list" class="text-dark flex flex-col gap-2 text-xl">
-      {releaseNotesData.map(note => (
+    <div id="version-list" class="text-dark flex flex-col gap-2 text-lg">
+      {histories.map(entry => (
         <button
-          aria-label={`Navigate to version ${note.version}`}
+          aria-label={`Navigate to ${entry.date}`}
           class="hover:text-coral w-full text-left transition-colors duration-150"
-          data-version={note.version}
+          data-version={`history-${entry.date}`}
         >
-          {note.version}
+          {entry.date} {entry.version ? `(${entry.version})` : ''}
         </button>
       ))}
     </div>
   </ModalBody>
 </Modal>
+
 <script>
   import { closeModal, openModal } from 'free-astro-components'
 
   const scrollTopButton = document.getElementById('scroll-top')
   const versionButton = document.getElementById('navigate-to-version')
-  const container = document.getElementById('release-notes')
   const modal = document.getElementById('version-modal')
   const versionList = document.getElementById('version-list')
+  const syncBadge = document.getElementById('github-sync-badge')
+  const liveContainer = document.getElementById('live-github-updates')
 
   const toggleScrollButton = () => {
     if (!scrollTopButton || !versionButton) return
-
-    const descriptionPosition = versionButton.getBoundingClientRect().bottom
-    if (descriptionPosition < 0) {
-      scrollTopButton.classList.remove('hidden')
-      scrollTopButton.classList.add('block')
-    } else {
-      scrollTopButton.classList.remove('block')
-      scrollTopButton.classList.add('hidden')
-    }
-  }
-
-  const navigateToVersion = (e: MouseEvent) => {
-    const target = e.target as HTMLElement
-    if (!container || !target?.closest('[data-version]')) return
-
-    const version = target.getAttribute('data-version')
-    if (!version) return
-    window.location.hash = version
-
-    const versionDetails = document.getElementById(version)?.getElementsByTagName('details')
-    if (versionDetails && versionDetails.length > 0) {
-      Array.from(versionDetails).forEach(accordion => {
-        accordion.setAttribute('open', '')
-      })
-    }
-
-    closeModal(modal)
-  }
-
-  const openVersionModal = () => {
-    if (!modal) return
-    openModal(modal)
+    const pos = versionButton.getBoundingClientRect().bottom
+    scrollTopButton.classList.toggle('hidden', pos >= 0)
   }
 
   window.addEventListener('scroll', toggleScrollButton)
-  versionButton?.addEventListener('click', openVersionModal)
-  versionList?.addEventListener('click', navigateToVersion)
+  toggleScrollButton()
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal?.hasAttribute('open')) {
+  versionButton?.addEventListener('click', e => {
+    e.preventDefault()
+    if (modal) openModal(modal)
+  })
+
+  versionList?.addEventListener('click', e => {
+    const target = (e.target as HTMLElement)?.closest('button')
+    const id = target?.getAttribute('data-version')
+    if (id && modal) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
       closeModal(modal)
-      // Remove scroll lock if present
-      document.body.style.overflow = ''
     }
   })
-</script>
 
-<style is:global>
-  #version-modal > * {
-    font-family: 'Bricolage Grotesque', sans-serif !important;
+  // Live sync dengan GitHub docs/ agar jika ada file RAZUpdateHistory baru langsung tampil
+  async function syncFromGitHub() {
+    try {
+      const resp = await fetch(
+        'https://api.github.com/repos/razcreativestudio/razberry/contents/docs',
+        { cache: 'no-store' }
+      )
+      if (!resp.ok) return
+      const files: Array<{ name: string; download_url: string }> = await resp.json()
+      const historyFiles = files
+        .filter(f => /^RAZUpdateHistory_\d{4}-\d{2}-\d{2}\.md$/i.test(f.name))
+        .sort((a, b) => b.name.localeCompare(a.name))
+
+      const existingDates = new Set(
+        Array.from(document.querySelectorAll('[data-history-date]')).map(el =>
+          el.getAttribute('data-history-date')
+        )
+      )
+
+      const newFiles = historyFiles.filter(f => {
+        const m = /RAZUpdateHistory_(\d{4}-\d{2}-\d{2})\.md/i.exec(f.name)
+        return m && !existingDates.has(m[1])
+      })
+
+      if (syncBadge) {
+        syncBadge.innerHTML =
+          '<span class="h-2 w-2 rounded-full bg-[#4ADE80]"></span><span>Live from GitHub</span>'
+      }
+
+      if (!liveContainer || newFiles.length === 0) return
+
+      for (const file of newFiles) {
+        const rawResp = await fetch(file.download_url, { cache: 'no-store' })
+        if (!rawResp.ok) continue
+        const rawText = await rawResp.text()
+        const dateMatch = /RAZUpdateHistory_(\d{4}-\d{2}-\d{2})\.md/i.exec(file.name)
+        const date = dateMatch ? dateMatch[1] : file.name
+
+        const card = document.createElement('article')
+        card.className = 'raz-card flex flex-col gap-3 rounded-2xl border p-6 sm:p-8'
+        card.style.cssText = 'background: var(--color-dark-secondary); border-color: #FF4081;'
+
+        const header = document.createElement('div')
+        header.className = 'flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3'
+        header.innerHTML = `<span class="rounded-full bg-[#C72C48] px-3 py-1 text-xs font-bold text-white">${date} (Baru dari GitHub)</span><a href="https://github.com/razcreativestudio/razberry/blob/main/docs/${file.name}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#FF80AB] underline">${file.name} ↗</a>`
+
+        const pre = document.createElement('pre')
+        pre.className = 'whitespace-pre-wrap font-sans text-sm leading-relaxed text-white/85'
+        pre.textContent = rawText
+
+        card.appendChild(header)
+        card.appendChild(pre)
+        liveContainer.appendChild(card)
+      }
+    } catch {
+      // Tetap gunakan data statis build-time jika offline / rate-limited
+    }
   }
-</style>
+
+  syncFromGitHub()
+</script>

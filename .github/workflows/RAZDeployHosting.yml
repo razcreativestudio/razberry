@@ -14,6 +14,7 @@ on:
       - main
     paths:
       - 'razberry-www/**'
+      - 'docs/RAZUpdateHistory_*.md'
       - '.github/workflows/RAZDeployHosting.yml'
   workflow_dispatch: # Mengizinkan deploy manual satu-klik dari tab Actions di GitHub
 
