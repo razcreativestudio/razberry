@@ -125,6 +125,31 @@ def main():
         (os.path.join(BASE_DIR, "dist", "RAZBerrySetup.exe"), "RAZBerrySetup.exe"),
     ]
 
+    # Daftar file delta untuk update inkremental (hanya file yang berubah yang diunduh client)
+    delta_specs = [
+        ("browser/omni.ja", os.path.join(BASE_DIR, "dist", "RAZBerry", "browser", "omni.ja"), "browser-omni.ja"),
+        ("omni.ja", os.path.join(BASE_DIR, "dist", "RAZBerry", "omni.ja"), "core-omni.ja"),
+        ("defaults/pref/razberry-prefs.js", os.path.join(BASE_DIR, "dist", "RAZBerry", "defaults", "pref", "razberry-prefs.js"), "razberry-prefs.js"),
+        ("browser/defaults/preferences/razberry-prefs.js", os.path.join(BASE_DIR, "dist", "RAZBerry", "browser", "defaults", "preferences", "razberry-prefs.js"), "browser-razberry-prefs.js"),
+        ("distribution/policies.json", os.path.join(BASE_DIR, "dist", "RAZBerry", "distribution", "policies.json"), "policies.json"),
+        ("distribution/extensions/integration@razdownloadmanager.com.xpi", os.path.join(BASE_DIR, "dist", "RAZBerry", "distribution", "extensions", "integration@razdownloadmanager.com.xpi"), "integration-razdownloadmanager.xpi"),
+    ]
+
+    delta_manifest = []
+    for rel_path, local_delta_path, asset_name in delta_specs:
+        if os.path.exists(local_delta_path):
+            d_hash = sha256_file(local_delta_path)
+            d_size = os.path.getsize(local_delta_path)
+            upload_asset(rel, token, local_delta_path, asset_name)
+            delta_manifest.append({
+                "path": rel_path,
+                "url": f"https://github.com/{REPO}/releases/download/{TAG_NAME}/{asset_name}",
+                "sha256": d_hash,
+                "sizeBytes": d_size,
+            })
+
+    update_type = os.environ.get("RAZ_UPDATE_TYPE", "incremental")
+
     for local_path, asset_name in files:
         if os.path.exists(local_path):
             digest = sha256_file(local_path)
@@ -138,11 +163,14 @@ def main():
                 "channel": "release",
                 "platform": "windows-x64",
                 "version": TAG_NAME.lstrip("v"),
+                "baseVersion": TAG_NAME.lstrip("v").split("-")[0],
                 "tag": TAG_NAME,
+                "updateType": update_type,
                 "releaseDate": rel.get("published_at") or "",
                 "downloadUrl": f"https://github.com/{REPO}/releases/download/{TAG_NAME}/{asset_name}",
                 "sha256": digest,
                 "sizeBytes": size_bytes,
+                "deltaFiles": delta_manifest,
                 "notesUrl": f"https://github.com/{REPO}/releases/tag/{TAG_NAME}",
                 "notes": rel.get("body") or RELEASE_NAME,
             }
