@@ -17,6 +17,7 @@ import '@fontsource/bricolage-grotesque/600.css'
 import '../styles/global.css'
 import Footer from '~/components/Footer.astro'
 import NavBar from '~/components/NavBar.astro'
+import RAZQrisModal from '~/components/RAZQrisModal.astro'
 import { getLocale } from '~/utils/i18n'
 
 const locale = getLocale(Astro)
@@ -117,5 +118,6 @@ const locale = getLocale(Astro)
       <slot />
     </div>
     <Footer />
+    <RAZQrisModal />
   </body>
 </html>

@@ -1,0 +1,198 @@
+---
+/**
+ * Metadata & Header File
+ * Proyek   : RAZBerry Browser Website (razberry-www)
+ * File     : RAZQrisModal.astro
+ * Dibuat   : 2026-12-03
+ * Author   : RAZ Creative Studio
+ * Deskripsi: Custom Modal QRIS Donasi dengan fitur Unduh QRIS & Bagikan QRIS.
+ */
+---
+
+<div
+  id="raz-qris-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="raz-qris-title"
+  hidden
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+>
+  <div
+    class="relative flex w-full max-w-md flex-col overflow-hidden rounded-2xl border shadow-2xl"
+    style="background: #120305; border-color: #C72C48; color: #ffffff;"
+  >
+    <div
+      class="flex items-center justify-between border-b px-5 py-4"
+      style="background: #1A0508; border-color: #3D0E1A;"
+    >
+      <div class="flex items-center gap-2.5">
+        <span class="rounded-full bg-[#C72C48] px-2.5 py-0.5 text-xs font-bold text-white">
+          QRIS
+        </span>
+        <h2 id="raz-qris-title" class="text-base font-bold text-white">
+          Donasi untuk RAZBerry
+        </h2>
+      </div>
+      <button
+        id="raz-qris-close"
+        type="button"
+        aria-label="Tutup modal QRIS"
+        class="flex h-8 w-8 items-center justify-center rounded-lg text-lg text-[#ffb3c6] transition hover:bg-[#26080F] hover:text-white"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center gap-4 p-5 text-center">
+      <div class="w-full max-w-[290px] overflow-hidden rounded-xl bg-white p-2 shadow-lg">
+        <img
+          src="/RAZQRISDonasi.jpg"
+          alt="QRIS Donasi RAZ Creative Studio (NMID: ID1026652515978)"
+          class="h-auto w-full rounded-lg object-contain"
+        />
+      </div>
+
+      <p class="text-xs leading-relaxed text-[#f5d0db]">
+        Scan menggunakan e-wallet atau mobile banking apa saja (GoPay, OVO, DANA, ShopeePay,
+        BCA, BRI, Mandiri, dll).
+      </p>
+
+      <div
+        id="raz-qris-toast"
+        hidden
+        class="w-full rounded-lg border border-[#FF4081] bg-[#26080F] px-3 py-2 text-xs font-semibold text-[#FF80AB]"
+      ></div>
+
+      <div class="grid w-full grid-cols-2 gap-3">
+        <a
+          id="raz-qris-download"
+          href="/RAZQRISDonasi.jpg"
+          download="QRIS-Donasi-RAZBerry-RAZCreativeStudio.jpg"
+          class="flex items-center justify-center gap-2 rounded-xl border border-[#FF4081] bg-[#C72C48] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#D81B60]"
+        >
+          <i class="fas fa-download"></i>
+          <span>Unduh QRIS</span>
+        </a>
+        <button
+          id="raz-qris-share"
+          type="button"
+          class="flex items-center justify-center gap-2 rounded-xl border border-[#591425] bg-[#26080F] px-4 py-2.5 text-xs font-bold text-white transition hover:border-[#FF4081] hover:bg-[#3b0d18]"
+        >
+          <i class="fas fa-share-alt"></i>
+          <span>Bagikan QRIS</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-t px-5 py-3 text-xs"
+      style="background: #1A0508; border-color: #3D0E1A;"
+    >
+      <span class="text-[#e89bb0]">NMID: ID1026652515978</span>
+      <a href="/donate" class="font-semibold text-[#FF4081] hover:underline">
+        Halaman Donasi →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('raz-qris-modal')
+  const closeBtn = document.getElementById('raz-qris-close')
+  const shareBtn = document.getElementById('raz-qris-share')
+  const toastEl = document.getElementById('raz-qris-toast')
+
+  const showToast = (msg: string) => {
+    if (!toastEl) return
+    toastEl.textContent = msg
+    toastEl.hidden = false
+    window.setTimeout(() => {
+      toastEl.hidden = true
+    }, 3500)
+  }
+
+  const openQrisModal = () => {
+    if (!modal) return
+    modal.hidden = false
+    document.body.style.overflow = 'hidden'
+  }
+
+  const closeQrisModal = () => {
+    if (!modal) return
+    modal.hidden = true
+    document.body.style.overflow = ''
+  }
+
+  ;(window as any).openRazQrisModal = openQrisModal
+
+  closeBtn?.addEventListener('click', closeQrisModal)
+  modal?.addEventListener('click', e => {
+    if (e.target === modal) closeQrisModal()
+  })
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeQrisModal()
+  })
+
+  // Tangkap klik tombol donasi (baik [data-open-qris] maupun tautan ke /donate saat bukan sudah di /donate)
+  document.addEventListener('click', e => {
+    const trigger = (e.target as HTMLElement)?.closest('[data-open-qris], a[href]')
+    if (!trigger) return
+
+    if (trigger.hasAttribute('data-open-qris')) {
+      e.preventDefault()
+      openQrisModal()
+      return
+    }
+
+    const href = trigger.getAttribute('href') || ''
+    const isDonateLink = /^\/(en\/|id\/)?donate\/?$/.test(href)
+    const alreadyOnDonate = /^\/(en\/|id\/)?donate\/?$/.test(window.location.pathname)
+    // Jangan cegat link "Halaman Donasi ->" di dalam modal itu sendiri
+    if (isDonateLink && !alreadyOnDonate && !modal?.contains(trigger)) {
+      e.preventDefault()
+      openQrisModal()
+    }
+  })
+
+  shareBtn?.addEventListener('click', async () => {
+    const shareUrl = `${window.location.origin}/RAZQRISDonasi.jpg`
+    const shareTitle = 'Donasi RAZBerry Browser — QRIS RAZ Creative Studio'
+    const shareText =
+      'Dukung pengembangan RAZBerry Browser dengan scan QRIS RAZ Creative Studio (NMID: ID1026652515978).'
+
+    try {
+      if (navigator.share) {
+        const resp = await fetch('/RAZQRISDonasi.jpg')
+        const blob = await resp.blob()
+        const file = new File([blob], 'QRIS-Donasi-RAZBerry.jpg', {
+          type: blob.type || 'image/jpeg',
+        })
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            files: [file],
+          })
+          showToast('QRIS berhasil dibagikan!')
+          return
+        }
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        })
+        showToast('Link QRIS berhasil dibagikan!')
+        return
+      }
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      showToast('Link gambar QRIS disalin ke clipboard!')
+    } catch {
+      showToast(`Bagikan link ini: ${shareUrl}`)
+    }
+  })
+</script>

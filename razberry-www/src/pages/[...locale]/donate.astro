@@ -30,6 +30,35 @@ const {
       </Description>
     </div>
 
+    <div class="raz-card flex w-full max-w-4xl flex-col items-center gap-5 p-8 text-center">
+      <div class="space-y-2">
+        <span class="raz-section-label">QRIS Instan</span>
+        <h2 class="text-3xl font-extrabold">Donasi via QRIS</h2>
+        <Description class="max-w-xl text-sm" style="color: var(--color-light-secondary);">
+          Scan QRIS resmi RAZ Creative Studio untuk mendukung pengembangan RAZBerry Browser, atau unduh &amp; bagikan QRIS-nya.
+        </Description>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          data-open-qris
+          class="raz-cta-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white"
+          style="background: #C72C48;"
+        >
+          <i class="fas fa-qrcode"></i>
+          <span>Tampilkan QRIS Donasi</span>
+        </button>
+        <a
+          href="/RAZQRISDonasi.jpg"
+          download="QRIS-Donasi-RAZBerry-RAZCreativeStudio.jpg"
+          class="raz-cta-secondary inline-flex items-center gap-2 !py-3 !px-5 text-sm"
+        >
+          <i class="fas fa-download"></i>
+          <span>Unduh QRIS</span>
+        </a>
+      </div>
+    </div>
+
     <div class="grid w-full max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
       <div class="raz-card flex flex-col items-center justify-between gap-6 p-8 text-center">
         <div class="space-y-3">
