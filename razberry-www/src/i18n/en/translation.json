@@ -216,8 +216,8 @@
         "fastDesc": "Built on top of the open-source Firefox/Gecko engine without bloatware so multi-tab sessions stay snappy.",
         "privacyTitle": "Privacy First",
         "privacyDesc": "All telemetry and tracking endpoints are stripped out so your browsing activity stays strictly yours.",
-        "designTitle": "Black-Pink Raspberry Theme",
-        "designDesc": "High-contrast Black-Pink Raspberry interface engineered for visual comfort day and night."
+        "designTitle": "All-in-One Productivity",
+        "designDesc": "Built-in Workspaces, Split View, Compact Mode, and SingleFile offline archiver without heavy visual bloat."
       },
       "studio": {
         "badge": "RAZ Creative Studio",
@@ -238,7 +238,7 @@
           "razberry": {
             "name": "RAZBerry Browser",
             "tag": "Browser FOSS",
-            "desc": "Modern Black-Pink Raspberry browser focused on privacy with Workspaces, Split View, and Mods."
+            "desc": "Fast, privacy-first browser with Workspaces, Split View, SingleFile, and RAZ Download Manager."
           },
           "razdm": {
             "name": "RAZ Download Manager",

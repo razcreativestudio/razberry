@@ -39,7 +39,7 @@
         "label": "Mengapa RAZBerry?",
         "titleLine1": "Teknologi Peramban Modern,",
         "titleLine2": "Fokus & Privasi Maksimal",
-        "description": "RAZBerry Browser dibangun oleh <strong>RAZ Creative Studio</strong> di atas fondasi sumber terbuka Firefox/Gecko dengan desain antarmuka bertema Black-Pink Raspberry yang tegas, bersih, dan nyaman untuk sesi kerja panjang.",
+        "description": "RAZBerry Browser dibangun oleh <strong>RAZ Creative Studio</strong> di atas fondasi sumber terbuka Firefox/Gecko dengan desain antarmuka yang tegas, bersih, dan nyaman untuk sesi kerja panjang.",
         "stats": {
           "telemetry": "Telemetri",
           "openSource": "Sumber Terbuka",
@@ -212,8 +212,8 @@
         "fastDesc": "Dibangun di atas mesin sumber terbuka Firefox/Gecko tanpa perangkat lunak tambahan yang memberatkan.",
         "privacyTitle": "Privasi Maksimal",
         "privacyDesc": "Seluruh pengumpulan telemetri dan pelacakan dinonaktifkan agar aktivitas menjelajah Anda tetap pribadi.",
-        "designTitle": "Desain Black-Pink Elegan",
-        "designDesc": "Antarmuka bertema Black-Pink Raspberry dengan kontras tinggi yang nyaman di mata sepanjang hari."
+        "designTitle": "Produktivitas Lengkap Bawaan",
+        "designDesc": "Antarmuka dengan kontras tinggi yang nyaman di mata sepanjang hari."
       },
       "studio": {
         "badge": "RAZ Creative Studio",
@@ -234,7 +234,7 @@
           "razberry": {
             "name": "RAZBerry Browser",
             "tag": "Peramban FOSS",
-            "desc": "Peramban modern bertema Black-Pink Raspberry dengan fokus privasi, Ruang Kerja, Tampilan Terbagi, dan Mods."
+            "desc": "Peramban modern dengan fokus privasi, Ruang Kerja, Tampilan Terbagi, dan Mods."
           },
           "razdm": {
             "name": "RAZ Download Manager",
@@ -518,7 +518,7 @@
   "layout": {
     "index": {
       "title": "RAZBerry Browser",
-      "description": "Peramban web modern bertema Black-Pink Raspberry oleh RAZ Creative Studio — cepat, aman, fokus, dan menjaga privasi Anda."
+      "description": "Peramban web modern oleh RAZ Creative Studio — cepat, aman, fokus, dan menjaga privasi Anda."
     },
     "mods": {
       "title": "RAZBerry Mods",

@@ -85,6 +85,35 @@ def update_prefs(current_tag: str):
             print(f"[RAZ] Preferensi Update Server diperbarui: {pref_path}")
 
 
+def patch_about_dialog_js(content: str) -> str:
+    if "gRAZUpdateManager" in content:
+        return content
+    anchor = '  if (AppConstants.IS_ESR) {'
+    insertion = """  if (!AppConstants.MOZ_UPDATER) {
+    const deck = document.getElementById("updateDeck");
+    if (deck) deck.selectedIndex = 0;
+    const btn = document.getElementById("checkForUpdatesButton");
+    if (btn) {
+      btn.addEventListener("command", () => {
+        const win = Services.wm.getMostRecentWindow("navigator:browser");
+        if (win?.gRAZUpdateManager) {
+          window.close();
+          win.gRAZUpdateManager.checkNow({ manual: true });
+        }
+      });
+    }
+  }
+
+  if (AppConstants.IS_ESR) {"""
+    if anchor not in content:
+        return content
+    return content.replace(anchor, insertion, 1)
+
+
+def patch_about_dialog_ftl(content: str) -> str:
+    return content.replace("{ $channel }", "RAZBerry GitHub").replace("{$channel}", "RAZBerry GitHub")
+
+
 def main():
     if not os.path.exists(OMNI_PATH):
         raise FileNotFoundError(f"omni.ja tidak ditemukan di {OMNI_PATH}")
@@ -108,6 +137,7 @@ def main():
     modified_targets = {
         "chrome/browser/content/browser/ZenPreloadedScripts.js": patch_preloaded_scripts,
         "chrome/browser/content/browser/browser.xhtml": patch_browser_xhtml,
+        "chrome/browser/content/browser/aboutDialog.js": patch_about_dialog_js,
     }
     replaced = set(injected_bytes.keys()) | set(modified_targets.keys())
 
@@ -121,6 +151,11 @@ def main():
                     patched = modified_targets[item.filename](text)
                     zout.writestr(item, patched.encode("utf-8"))
                     print(f"[RAZ] Patched: {item.filename}")
+                continue
+            if item.filename.endswith("/browser/aboutDialog.ftl"):
+                text = zin.read(item.filename).decode("utf-8", "ignore")
+                patched = patch_about_dialog_ftl(text)
+                zout.writestr(item, patched.encode("utf-8"))
                 continue
             zout.writestr(item, zin.read(item.filename))
 

@@ -212,8 +212,8 @@
         "fastDesc": "Dibangun di atas mesin Firefox/Gecko tanpa bloatware, jadi buka banyak tab tetep enteng.",
         "privacyTitle": "Privacy Aman Banget",
         "privacyDesc": "Gak nyedot data lo sama sekali. Semua telemetry dimatiin biar lo tenang pas browsing.",
-        "designTitle": "Tema Black-Pink Cakep",
-        "designDesc": "Tampilan Black-Pink Raspberry yang tegas, kontras jelas, dan enak dilihat siang maupun malam."
+        "designTitle": "Fitur Produktivitas Lengkap",
+        "designDesc": "Punya Workspaces, Split View, Compact Mode, SingleFile, dan RAZ Download Manager bawaan yang ringan dan sat-set."
       },
       "studio": {
         "badge": "RAZ Creative Studio",
@@ -234,7 +234,7 @@
           "razberry": {
             "name": "RAZBerry Browser",
             "tag": "Browser FOSS",
-            "desc": "Browser modern bertema Black-Pink Raspberry, fokus privacy, punya Workspaces, Split View, dan Mods."
+            "desc": "Browser modern fokus privacy dengan Workspaces, Split View, SingleFile, dan RAZ Download Manager."
           },
           "razdm": {
             "name": "RAZ Download Manager",
@@ -518,7 +518,7 @@
   "layout": {
     "index": {
       "title": "RAZBerry Browser",
-      "description": "Browser modern bertema Black-Pink Raspberry dari RAZ Creative Studio — cepat, aman, sat-set, dan jaga privacy."
+      "description": "Browser modern fokus privacy dan produktivitas dari RAZ Creative Studio — cepat, aman, sat-set, dan jaga privacy."
     },
     "mods": {
       "title": "RAZBerry Mods",

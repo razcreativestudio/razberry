@@ -20,34 +20,38 @@
 
 ## Apa Itu RAZBerry Browser?
 
-**RAZBerry Browser** adalah browser web modern bertema **Black-Pink Raspberry** yang dibuat oleh **RAZ Creative Studio** (`raz.web.id`). Browser ini dirancang buat kamu yang butuh kerja cepat, tampilan bersih tanpa gangguan visual, serta privasi penuh tanpa pelacakan (zero telemetry).
+**RAZBerry Browser** adalah browser web modern yang cepat, ringan, dan berfokus pada privasi serta produktivitas — dibuat oleh **RAZ Creative Studio** (`raz.web.id`). Browser ini dirancang buat kamu yang butuh kerja cepat, tampilan bersih tanpa gangguan visual, serta privasi penuh tanpa pelacakan (zero telemetry).
 
 Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
 
 ---
 
-## Kemampuan & Fitur Utama
+## Fungsi Utama
 
 1. **Workspaces & Tab Vertikal**  
    Pisahkan tab kerja, riset, kuliah, dan hiburan ke ruang kerja masing-masing agar tidak menumpuk dan tetap rapi.
-2. **Split View Bawaan**  
-   Buka dan bandingkan dua halaman web atau lebih secara berdampingan dalam satu jendela tanpa perlu install ekstensi tambahan.
-3. **Compact Mode & Glance**  
-   Sembunyikan bar tab saat tidak dibutuhkan agar layar lebih lega, dan intip tab favorit dengan cepat lewat fitur Glance.
-4. **Tema Eksklusif Black-Pink Raspberry**  
-   Tampilan solid dengan kontras tinggi (`#120305` & `#D81B60`) yang nyaman di mata untuk pemakaian siang maupun malam, tanpa efek blur berat.
-5. **RAZBerry Mods**  
-   Bebas kustomisasi tampilan dan perilaku browser melalui koleksi Mods di `razberry.it-raz.com/mods`.
-6. **Privasi Maksimal (Zero Telemetry)**  
-   Semua telemetri dan pelacakan bawaan dimatikan. Riwayat, cookies, dan pengaturan tersimpan lokal di perangkatmu.
-7. **Proteksi Anti Auto-Update Paksa**  
-   Kustomisasi tema dan pengaturanmu aman karena mekanisme penimpaan otomatis sudah dinonaktifkan.
-8. **RAZBerry SingleFile (Simpan Halaman Offline 1 File HTML)**  
-   Simpan halaman web utuh beserta CSS, gambar, web font, dan nested iframe ke dalam **1 file `.html` mandiri** yang bisa dibuka kapan saja tanpa koneksi internet. Dilengkapi mode anotasi (highlight teks, hapus elemen pengganggu, catatan tempel) dan mode simpan teks terpilih saja.
-9. **RAZ Download Manager Extension (Download Manager Bawaan)**  
+2. **Split View & Glance**  
+   Buka dan bandingkan dua halaman web atau lebih secara berdampingan dalam satu jendela, serta intip halaman favorit dengan cepat lewat fitur Glance.
+3. **Compact Mode**  
+   Sembunyikan bar tab secara otomatis saat tidak dibutuhkan agar layar lebih lega dan fokus.
+4. **RAZBerry SingleFile (Simpan Halaman Offline `.html` & `.zip`)**  
+   Simpan halaman web utuh beserta CSS, gambar, web font, canvas, dan nested iframe ke dalam **1 file `.html` mandiri** atau **arsip `.zip`**. Dilengkapi mode anotasi (highlight teks, hapus elemen pengganggu, catatan tempel), simpan teks terpilih, simpan banyak tab, *auto-save*, dan *batch URLs*.
+5. **RAZ Download Manager Extension (Download Manager Bawaan)**  
    Ekstensi resmi `integration@razdownloadmanager.com` (`v1.0.1`) sudah langsung terpasang di RAZBerry. **Sangat direkomendasikan** untuk menginstal aplikasi desktop **[RAZ Download Manager](https://github.com/razcreativestudio/razdownloadmanager/releases/latest)** ([`RAZDownloadManager-1.0.1-setup.exe`](https://github.com/razcreativestudio/razdownloadmanager/releases/download/v1.0.1/RAZDownloadManager-1.0.1-setup.exe)) sebagai **Download Manager Bawaan** agar akselerasi unduhan multi-koneksi, penangkap video/stream, dan *native messaging* berjalan maksimal!
-10. **RAZBerry GitHub Update Server (`RAZUpdateManager`)**  
-    Deteksi pembaruan otomatis langsung dari GitHub Releases (`updates/windows-x64.json`) dan menu **Help → Cek Update RAZBerry...**, lengkap dengan unduhan installer `RAZBerrySetup.exe` + verifikasi SHA-256.
+6. **RAZBerry Mods**  
+   Bebas kustomisasi tampilan dan perilaku browser melalui koleksi Mods di `razberry.it-raz.com/mods`.
+7. **RAZBerry GitHub Update Server (`RAZUpdateManager`)**  
+   Deteksi pembaruan otomatis langsung dari GitHub Releases (`updates/windows-x64.json`), menu **Help → Cek Update RAZBerry...**, dan tombol **Check for updates** di **About RAZBerry**, lengkap dengan unduhan installer `RAZBerrySetup.exe` + verifikasi SHA-256.
+
+---
+
+## Keunggulan Utama
+
+- **Privasi Penuh (Zero Telemetry)** — Semua telemetri dan pelacakan bawaan dimatikan; riwayat, cookies, dan pengaturan tersimpan lokal di perangkatmu.
+- **Kontrol Penuh atas Pembaruan** — Auto-update paksa dari upstream dinonaktifkan agar kustomisasi pengguna tidak tertimpa, sementara pembaruan resmi tetap tersedia melalui GitHub Update Server RAZBerry.
+- **Arsitektur Modular & All-in-One** — Fitur produktivitas penting (SingleFile, Split View, Workspaces, Download Manager) tersedia bawaan tanpa perlu instal banyak ekstensi terpisah.
+- **Ringan & Tanpa Efek Visual Berat** — Antarmuka solid berkinerja cepat tanpa *overhead* efek transparansi atau blur berlebih.
+- **Installer Mandiri & Terintegrasi** — Distribusi tunggal (`RAZBerrySetup.exe`) yang otomatis mendaftarkan browser ke sistem Windows (termasuk dukungan Default Browser) dan menyertakan uninstaller terpadu.
 
 ---
 
@@ -56,7 +60,7 @@ Website resmi: **[https://razberry.it-raz.com](https://razberry.it-raz.com)**
 | Komponen | Teknologi | Fungsi |
 |----------|-----------|--------|
 | **Mesin Browser** | Firefox / Gecko + Zen UI | Rendering web cepat, aman, dan mendukung ekstensi Firefox |
-| **Tema & Antarmuka** | CSS Tokens, XUL, Fluent (`.ftl`), JS Modules (`.mjs`) | Tema Black-Pink Raspberry, Welcome Onboarding, dan Migration Wizard |
+| **Tema & Antarmuka** | CSS Tokens, XUL, Fluent (`.ftl`), JS Modules (`.mjs`) | Antarmuka solid kontras tinggi, Welcome Onboarding, dan Migration Wizard |
 | **Installer Windows** | C# WinForms (`.NET Framework 4.0+`) | `RAZBerrySetup.exe` & `Uninstall RAZBerry.exe` bergaya floating banner |
 | **Website Resmi** | Astro, Tailwind CSS v4, React, TypeScript | Portal multi-bahasa (`Indo Oke`, `Indonesia`, `English`) |
 | **CI/CD & Rilis** | GitHub Actions & GitHub Releases | Build otomatis, rilis binary, dan deploy ke `razberry.it-raz.com` |
