@@ -39,7 +39,7 @@
         "label": "Kenapa Harus RAZBerry?",
         "titleLine1": "Browser Kenceng & Modern,",
         "titleLine2": "Fokus Kerja, Gak Pake Ribet",
-        "description": "RAZBerry Browser dibikin sama <strong>RAZ Creative Studio</strong> di atas mesin open-source Firefox/Gecko dengan tema Black-Pink Raspberry yang cakep, bersih, dan bikin betah dipake seharian.",
+        "description": "RAZBerry Browser dibikin sama <strong>RAZ Creative Studio</strong> di atas mesin open-source Firefox/Gecko yang kenceng, jaga privasi (Zero Telemetry), serta lengkap dengan Workspaces, Split View, SingleFile, dan RAZ Download Manager.",
         "stats": {
           "telemetry": "Telemetry",
           "openSource": "Open Source",
@@ -443,7 +443,7 @@
     "welcome": {
       "badge": "Onboarding Resmi • RAZBerry Browser",
       "headlinePrefix": "Selamat Datang di",
-      "subtitle": "Nikmatin pengalaman browsing yang lebih tenang, kenceng, jaga privacy, dan gak banyak distraksi dengan tema Black-Pink Raspberry. Pake ini dijamin gak bakal nyesel!",
+      "subtitle": "Nikmatin pengalaman browsing yang lebih tenang, kenceng, jaga privacy, dan gak banyak distraksi berkat Workspaces, Split View, SingleFile, dan Zero Telemetry. Pake ini dijamin gak bakal nyesel!",
       "startBtn": "Mulai Jelajah",
       "modsBtn": "Liat RAZBerry Mods",
       "title": [

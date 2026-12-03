@@ -43,7 +43,7 @@
         "label": "Why RAZBerry",
         "titleLine1": "Modern Browser Technology,",
         "titleLine2": "Maximum Focus & Privacy",
-        "description": "RAZBerry Browser is built by <strong>RAZ Creative Studio</strong> on top of the open-source Firefox/Gecko engine with a crisp, clean Black-Pink Raspberry interface designed for long, focused work sessions.",
+        "description": "RAZBerry Browser is built by <strong>RAZ Creative Studio</strong> on top of the open-source Firefox/Gecko engine featuring Workspaces, Split View, SingleFile, RAZ Download Manager, and Zero Telemetry for focused work.",
         "stats": {
           "telemetry": "Telemetry",
           "openSource": "Open Source",
@@ -205,7 +205,7 @@
     },
     "about": {
       "title": "About RAZBerry",
-      "description": "RAZBerry Browser is built for people who want fast, focused, and distraction-free browsing with strong privacy defaults. Zero hidden telemetry, crisp Black-Pink Raspberry aesthetics, and built-in productivity tools.",
+      "description": "RAZBerry Browser is built for people who want fast, focused, and distraction-free browsing with strong privacy defaults. Zero hidden telemetry, lightweight performance, and built-in productivity tools.",
       "littleHelp": "Support / Donate",
       "hero": {
         "badge": "About & Studio",
@@ -447,7 +447,7 @@
     "welcome": {
       "badge": "Official Onboarding • RAZBerry Browser",
       "headlinePrefix": "Welcome to",
-      "subtitle": "Enjoy a calmer, faster, privacy-focused, and distraction-free web experience with the exclusive Black-Pink Raspberry theme.",
+      "subtitle": "Enjoy a calmer, faster, privacy-focused, and distraction-free web experience with Workspaces, Split View, SingleFile, and Zero Telemetry.",
       "startBtn": "Start Browsing",
       "modsBtn": "Explore RAZBerry Mods",
       "title": [
